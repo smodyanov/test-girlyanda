@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зажигаем гирлянду 2027</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:radial-gradient(circle at top,#1b2845 0%,#090d16 100%);color:#f8f9fa;min-height:100vh;padding:20px}
+.container{max-width:1000px;margin:0 auto;text-align:center}
+h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(255,209,102,.4)}
+.subtitle{color:#a9bcd0;margin-bottom:30px;font-size:1.1rem}
+
+.tree-section{background:rgba(28,37,65,.6);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 20px;margin-bottom:30px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tree-scene-wrap{width:100%;max-width:680px;margin:0 auto}
+.tree-scene{position:relative;width:100%;padding-bottom:131.25%}
+.tree-scene-inner{position:absolute;top:0;left:0;right:0;bottom:0}
+
+.bg-garland{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:visible}
+.tree-svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;transition:opacity 0.4s ease;}
+.tree-svg.transparent { opacity: 0.15; }
+
+.mini-bulb{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s,opacity .3s,box-shadow .3s;cursor:pointer;z-index:0;pointer-events:auto}
+.mini-bulb.dimmed{opacity:.08!important;animation:none!important}
+.mini-bulb.highlighted{transform:translate(-50%,-50%) scale(2.2);z-index:3; box-shadow:0 0 20px currentColor, 0 0 40px currentColor!important;}
+
+.tree-bulb{position:absolute;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s,box-shadow .3s, opacity .3s;cursor:pointer;z-index:2;animation:twinkle 2.5s infinite alternate;}
+.tree-bulb.dimmed{opacity:.25!important;animation:none}
+.tree-bulb.highlighted{transform:translate(-50%,-50%) scale(1.35);z-index:5}
+
+/* Анимации */
+@keyframes twinkle{0%{opacity:.85;filter:brightness(1)}100%{opacity:1;filter:brightness(1.5)}}
+@keyframes waveAnim {
+  0%, 100% { opacity: 0.3; filter: brightness(0.8); transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; filter: brightness(1.8); transform: translate(-50%,-50%) scale(1.3); }
+}
+@keyframes chaosAnim {
+  0% { opacity: 0.2; transform: translate(-50%,-50%) scale(0.8); }
+  100% { opacity: 1; transform: translate(-50%,-50%) scale(1.2); filter: brightness(1.5); }
+}
+@keyframes sparkleAnim {
+  0%, 80% { opacity: 0.2; transform: translate(-50%,-50%) scale(0.5); filter: brightness(0.5); }
+  90% { opacity: 1; transform: translate(-50%,-50%) scale(2.5); filter: brightness(3) drop-shadow(0 0 15px white); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(3); filter: brightness(3); }
+}
+
+/* Таймер */
+.timer-container {
+  margin-top: 25px;
+  padding: 15px;
+  background: rgba(11,19,43,.7);
+  border-radius: 16px;
+  border: 1px solid rgba(255,209,102,.3);
+  display: inline-block;
+}
+.timer-title {
+  font-size: 0.9rem;
+  color: #a9bcd0;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.timer-digits {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffd166;
+  font-variant-numeric: tabular-nums;
+}
+.timer-digits span { color: #f8f9fa; font-size: 1.2rem; margin: 0 4px; }
+
+/* Кнопка переключения */
+.mode-toggle-btn {
+  margin-top: 20px;
+  background: rgba(255,209,102,0.15);
+  color: #ffd166;
+  border: 2px solid #ffd166;
+  padding: 10px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-toggle-btn:hover { background: rgba(255,209,102,0.3); }
+.mode-toggle-btn:active { transform: scale(0.95); }
+
+.stats-bar{display:flex;justify-content:center;gap:20px;margin-top:25px;flex-wrap:wrap}
+.stat-box{
+  flex:1 1 160px; max-width:220px; background:rgba(11,19,43,.7);
+  padding:15px 10px; border-radius:12px; border:1px solid rgba(255,209,102,.3);
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px;
+}
+.stat-number{font-size:1.8rem;font-weight:bold;color:#ffd166;line-height:1.1}
+.stat-label{font-size:0.9rem;color:#a9bcd0;line-height:1.2}
+
+.filter-hint{margin-top:20px;font-size:.9rem;color:#a9bcd0}
+.reset-btn{display:none;margin:12px auto 0;background:#ffd166;color:#0b132b;border:none;padding:8px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:.9rem}
+
+.section-title{font-size:1.6rem;margin:40px 0 20px;color:#fff}
+
+/* Сетка карточек */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;text-align:left}
+.member-card{background:#1c2541;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;transition:transform .25s, box-shadow .25s;cursor:pointer}
+.member-card:hover{transform:translateY(-4px)}
+.member-card.active{outline:2px solid #ffd166;background:#243154}
+
+/* РАСКРЫТАЯ КАРТОЧКА: на всю ширину + поднимается наверх грида */
+.member-card.expanded {
+  grid-column: 1 / -1;
+  order: -1;
+  padding: 30px;
+  gap: 20px;
+  background: #243154;
+  box-shadow: 0 15px 40px rgba(0,0,0,.5);
+}
+.member-card.expanded .avatar { width: 140px; height: 140px; font-size: 3rem; }
+.member-card.expanded .member-header { gap: 25px; }
+.member-card.expanded .member-info h3 { font-size: 1.6rem; }
+.member-card.expanded .habit-tag { font-size: 1rem; }
+.member-card.expanded .bulb-counter { font-size: 1.1rem; padding: 10px 18px; }
+.member-card.expanded .wish-box { font-size: 1.15rem; padding: 20px; line-height: 1.6; }
+
+.member-header{display:flex;align-items:center;gap:15px}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex-shrink:0;background:#2b3a67;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:bold;transition:width .25s,height .25s,font-size .25s}
+.member-info h3{margin:0 0 4px 0;font-size:1.15rem;transition:font-size .25s}
+.habit-tag{font-size:.85rem;color:#a9bcd0;display:block;transition:font-size .25s}
+.bulb-counter{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);padding:6px 12px;border-radius:20px;font-weight:bold;font-size:.95rem;width:fit-content;transition:font-size .25s,padding .25s}
+.color-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.wish-box{background:rgba(255,255,255,.05);padding:12px;border-radius:10px;font-size:.92rem;line-height:1.4;color:#e0e6ed;font-style:italic;margin-top:auto;transition:font-size .25s,padding .25s,line-height .25s}
+#loading{color:#ffd166;font-size:1.1rem;margin:20px 0}
+#last-update{font-size:.8rem;color:#a9bcd0;margin-top:10px}
+
+/* ПИКСЕЛЬ-АРТ СЛОЙ */
+.pixel-art-container {
+  position: absolute;
+  top: 10%; left: 10%; right: 10%; bottom: 10%;
+  z-index: 10;
+  pointer-events: none;
+  display: none;
+}
+.pixel-art-container.active { display: block; }
+.pixel-dot {
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+  opacity: 0;
+}
+.pixel-art-container.active .pixel-dot {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Анимации для конкретных фигур */
+@keyframes heartbeat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  15% { transform: translate(-50%, -50%) scale(1.3); }
+  30% { transform: translate(-50%, -50%) scale(1); }
+  45% { transform: translate(-50%, -50%) scale(1.2); }
+}
+.pixel-heart .pixel-dot { animation: heartbeat 1.5s infinite; }
+
+@keyframes pacmanMouth {
+  0%, 100% { clip-path: polygon(100% 25%, 50% 50%, 100% 75%, 0 100%, 0 0); }
+  50% { clip-path: polygon(100% 0%, 50% 50%, 100% 100%, 0 100%, 0 0); }
+}
+/* Для Pacman-анимации будем использовать комбинацию: часть пикселей "вырезается" по кругу */
+
+@keyframes rotateSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.pixel-snowflake .pixel-dot { animation: rotateSlow 8s linear infinite; }
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.4); }
+}
+.pixel-star .pixel-dot, .pixel-tree .pixel-dot, .pixel-crown .pixel-dot { animation: pulse 2s infinite alternate; }
+
+@keyframes grow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.25); }
+}
+.pixel-cupcake .pixel-dot, .pixel-orange .pixel-dot, .pixel-lime .pixel-dot, .pixel-flower .pixel-dot, .pixel-snowman .pixel-dot, .pixel-book .pixel-dot { animation: grow 2.5s infinite; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎄 Зажигаем гирлянду 2027</h1>
+<p class="subtitle">Новогодний марафон полезных привычек • 30 ноября – 27 декабря 2026</p>
+<div id="loading">✨ Зажигаем огоньки...</div>
+
+<div class="tree-section">
+  <div class="tree-scene-wrap">
+    <div class="tree-scene" id="tree-scene">
+      <div class="tree-scene-inner" id="tree-scene-inner">
+        <div class="bg-garland" id="bg-garland"></div>
+        <svg class="tree-svg" id="tree-svg" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid meet">
+          <rect x="132" y="330" width="36" height="40" rx="4" fill="#5c4033"/>
+          <polygon points="150,30 60,150 240,150" fill="#1b4332"/>
+          <polygon points="150,95 40,240 260,240" fill="#2d6a4f"/>
+          <polygon points="150,170 20,335 280,335" fill="#40916c"/>
+          <polygon points="150,5 156,22 174,22 160,33 165,50 150,40 135,50 140,33 126,22 144,22" fill="#ffd166"/>
+        </svg>
+        <!-- Контейнер для пиксель-арта -->
+        <div class="pixel-art-container" id="pixel-art-container"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="stats-bar">
+    <div class="stat-box">
+      <div class="stat-number" id="total-bulbs">0</div>
+      <div class="stat-label">Огоньков зажжено</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" id="team-count">0</div>
+      <div class="stat-label">Хранителей энергии</div>
+    </div>
+  </div>
+
+  <div class="timer-container">
+    <div class="timer-title">До конца марафона осталось:</div>
+    <div class="timer-digits" id="timer">-- дн --:--:--</div>
+  </div>
+
+  <div>
+    <button class="mode-toggle-btn" id="mode-toggle" onclick="cycleMode()">
+      ✨ Спокойный режим
+    </button>
+  </div>
+
+  <div class="filter-hint">💡 Нажмите на карточку или лампочку — ёлка станет прозрачной, а карточка раскроется</div>
+  <button class="reset-btn" id="reset-filter">Показать все огоньки</button>
+  <div id="last-update"></div>
+</div>
+
+<h2 class="section-title">✨ Наша команда и пожелания на 2027 год</h2>
+<div class="team-grid" id="team-grid"></div>
+</div>
+
+<script>
+var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
+var CACHE_KEY = "garland_data_v23";
+
+// --- ТАЙМЕР ---
+var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
+var timerInterval = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+  if (distance < 0) {
+    clearInterval(timerInterval);
+    document.getElementById("timer").innerHTML = "🎉 Марафон завершён! 🎉";
+    return;
+  }
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  document.getElementById("timer").innerHTML = days + " дн <span>:</span> " + 
+    String(hours).padStart(2, '0') + " <span>:</span> " + 
+    String(minutes).padStart(2, '0') + " <span>:</span> " + 
+    String(seconds).padStart(2, '0');
+}, 1000);
+
+// --- РЕЖИМЫ ---
+var modes = [
+  { id: 'default', name: '✨ Спокойный' },
+  { id: 'wave', name: '🌊 Волна' },
+  { id: 'chaos', name: '🎇 Хаос' },
+  { id: 'random', name: '🎲 Салют' }
+];
+var currentModeIndex = 0;
+
+function cycleMode() {
+  currentModeIndex = (currentModeIndex + 1) % modes.length;
+  var mode = modes[currentModeIndex];
+  document.getElementById('mode-toggle').innerHTML = mode.name + ' режим';
+  applyMode(mode.id);
+}
+
+function applyMode(modeId) {
+  var bulbs = document.querySelectorAll(".mini-bulb");
+  bulbs.forEach((b) => {
+    b.style.animation = "none";
+    b.style.animationDelay = "0s";
+    if (modeId === 'default') {
+      b.style.animation = "twinkle 2.5s infinite alternate";
+      b.style.animationDelay = (Math.random() * 2) + "s";
+    } else if (modeId === 'wave') {
+      b.style.animation = "waveAnim 2s infinite";
+      var xPos = parseFloat(b.style.left); 
+      b.style.animationDelay = (xPos / 100 * 2) + "s";
+    } else if (modeId === 'chaos') {
+      b.style.animation = "chaosAnim 0.4s infinite alternate";
+      b.style.animationDelay = (Math.random() * 0.4) + "s";
+    } else if (modeId === 'random') {
+      var dur = 1 + Math.random() * 1.5; 
+      var del = Math.random() * 3;       
+      b.style.animation = `sparkleAnim ${dur}s infinite`;
+      b.style.animationDelay = del + "s";
+    }
+  });
+}
+
+function parseCSV(text) {
+  var rows = [], row = [], cell = "", inQuotes = false;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charAt(i);
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text.charAt(i + 1) === '"') { cell += '"'; i++; }
+        else { inQuotes = false; }
+      } else { cell += ch; }
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { row.push(cell.trim()); cell = ""; }
+      else if (ch === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+      else if (ch !== '\r') cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) { row.push(cell.trim()); rows.push(row); }
+  return rows;
+}
+
+async function fetchSheetText() {
+  var enc = encodeURIComponent(SHEET_URL);
+  var sources = [ SHEET_URL, "https://api.allorigins.win/raw?url=" + enc, "https://api.codetabs.com/v1/proxy?quest=" + enc ];
+  function tryFetch(url) {
+    return new Promise(function(resolve, reject) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function(){ ctrl.abort(); }, 10000);
+      fetch(url, { signal: ctrl.signal, cache: "no-store", mode: "cors" })
+        .then(function(res){ clearTimeout(timer); if (!res.ok) throw new Error(); return res.text(); })
+        .then(function(txt){ txt = txt.replace(/^\uFEFF/, ""); if (txt.indexOf("Имя") === -1) throw new Error(); resolve(txt); })
+        .catch(function(e){ clearTimeout(timer); reject(e); });
+    });
+  }
+  return new Promise(function(resolve, reject) {
+    var done = false, errors = 0;
+    sources.forEach(function(url){
+      tryFetch(url).then(function(txt){ if (!done) { done = true; resolve(txt); } })
+      .catch(function(){ errors++; if (errors === sources.length && !done) reject(new Error("Fail")); });
+    });
+  });
+}
+
+function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch(e) {} }
+function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
+
+/* --- ПИКСЕЛЬ-АРТ ГЕНЕРАТОРЫ И ШАБЛОНЫ --- */
+// Словарь шаблонов по цветам (hex -> имя шаблона)
+var colorTemplates = {
+  "#ff0000": "heart",       // Киршина - сердце
+  "#ffff00": "pacman",      // Киршин - молния/Pacman
+  "#0000ff": "star",        // Булышева - звезда
+  "#00bfff": "snowflake",   // Хохлова - снежинка
+  "#9400d3": "hat",         // Модянов - шляпа
+  "#ff69b4": "cupcake",     // Осипова - кекс
+  "#ffa500": "orange",      // Препелица - апельсин
+  "#00ff00": "lime",        // Фролова - долька лайма
+  "#e6e6fa": "flower",      // Шипицына - цветок
+  "#ffffff": "snowman",     // Ивлев - снеговик
+  "#808000": "book",        // Щебенев - книга
+  "#ffd700": "crown",       // Полякова - корона
+  "#228b22": "tree"         // Охотников - ёлка
+};
+
+// Генерирует массив координат пикселей (x,y) в диапазоне [-50..50] для каждого шаблона.
+// Количество пикселей подбирается адаптивно.
+function generateShape(templateName) {
+  var pts = [];
+  // Используем сетку 15x15 и фильтруем по формуле
+  var size = 15;
+  var step = 100 / size;
+  for (var i = 0; i < size; i++) {
+    for (var j = 0; j < size; j++) {
+      var x = -50 + i * step + step / 2; // от -50 до 50
+      var y = -50 + j * step + step / 2;
+      // Нормализуем в [-1, 1]
+      var nx = x / 50;
+      var ny = y / 50;
+      var keep = false;
+
+      if (templateName === 'heart') {
+        // Формула сердца: (x^2 + y^2 - 1)^3 - x^2 * y^3 <= 0
+        var a = nx * nx + ny * ny - 1;
+        keep = (a * a * a - nx * nx * ny * ny * ny) <= 0;
+      } 
+      else if (templateName === 'pacman') {
+        // Круг с вырезанным ртом (справа)
+        var r = Math.sqrt(nx * nx + ny * ny);
+        var ang = Math.atan2(ny, nx);
+        // Рот открыт вправо (angle ~ 0), вырезаем ±0.5 рад
+        keep = (r <= 0.9) && (Math.abs(ang) > 0.5);
+      }
+      else if (templateName === 'star') {
+        // 5-конечная звезда (приблизительно)
+        var ang = Math.atan2(ny, nx);
+        var r = Math.sqrt(nx * nx + ny * ny);
+        var starR = 0.4 + 0.5 * Math.abs(Math.cos(2.5 * ang));
+        keep = r <= starR;
+      }
+      else if (templateName === 'snowflake') {
+        // Снежинка: 6 лучей
+        var ang = Math.atan2(ny, nx);
+        var r = Math.sqrt(nx * nx + ny * ny);
+        var angleMod = Math.abs(((ang + Math.PI) % (Math.PI / 3)) - Math.PI / 6);
+        keep = (r <= 0.9) && (angleMod < 0.1 || r < 0.3);
+      }
+      else if (templateName === 'hat') {
+        // Шляпа: треугольник + поля
+        keep = (ny > -0.5 && ny < 0.2 && Math.abs(nx) < 0.5 - ny * 0.8) || (ny > 0.2 && ny < 0.4 && Math.abs(nx) < 0.9);
+      }
+      else if (templateName === 'cupcake') {
+        // Кекс: основание + верх
+        keep = (ny > 0.3 && ny < 0.8 && Math.abs(nx) < 0.5) || (ny > -0.4 && ny <= 0.3 && Math.abs(nx) < 0.7 - ny * 0.5);
+      }
+      else if (templateName === 'orange') {
+        // Апельсин: круг
+        keep = Math.sqrt(nx * nx + ny * ny) <= 0.85;
+      }
+      else if (templateName === 'lime') {
+        // Долька лайма: полукруг
+        keep = (Math.sqrt(nx * nx + ny * ny) <= 0.85) && (ny >= 0);
+      }
+      else if (templateName === 'flower') {
+        // Цветок: 5 лепестков
+        var ang = Math.atan2(ny, nx);
+        var r = Math.sqrt(nx * nx + ny * ny);
+        var petal = 0.5 + 0.35 * Math.cos(5 * ang);
+        keep = r <= petal;
+      }
+      else if (templateName === 'snowman') {
+        // Снеговик: 2 круга + голова
+        var d1 = Math.sqrt(nx * nx + (ny - 0.5) * (ny - 0.5));
+        var d2 = Math.sqrt(nx * nx + (ny + 0.1) * (ny + 0.1));
+        var d3 = Math.sqrt(nx * nx + (ny + 0.6) * (ny + 0.6));
+        keep = d1 < 0.4 || d2 < 0.3 || d3 < 0.2;
+      }
+      else if (templateName === 'book') {
+        // Книга: прямоугольник с разрезом
+        keep = (Math.abs(nx) < 0.8 && Math.abs(ny) < 0.6) && !(Math.abs(nx) < 0.1 && Math.abs(ny) > 0.5);
+      }
+      else if (templateName === 'crown') {
+        // Корона: зубцы сверху
+        keep = (ny > -0.4 && ny < 0.6) && (Math.abs(nx) < 0.8) && !((ny < -0.1) && (Math.abs(nx) > 0.5) && (ny < -0.2) || (Math.sin(nx * 10) < -0.5));
+      }
+      else if (templateName === 'tree') {
+        // Ёлка: треугольник
+        keep = (ny > -0.8 && ny < 0.8) && (Math.abs(nx) < (0.9 - (ny + 0.8) * 0.9));
+      }
+      else {
+        // По умолчанию — круг
+        keep = Math.sqrt(nx * nx + ny * ny) <= 0.7;
+      }
+
+      if (keep) {
+        pts.push({ x: x, y: y });
+      }
+    }
+  }
+  return pts;
+}
+
+/* --- ПОКАЗ ПИКСЕЛЬ-АРТА --- */
+var pixelTimeout = null;
+
+function showPixelArt(memberName, memberColor) {
+  var container = document.getElementById("pixel-art-container");
+  container.innerHTML = "";
+  container.classList.remove("active");
+
+  // Определяем шаблон по цвету участника
+  var templateName = colorTemplates[memberColor.toLowerCase()] || "star";
+
+  var pts = generateShape(templateName);
+  if (pts.length === 0) return;
+
+  // Подготовка цветов коллег
+  var colleagueColors = [];
+  currentData.forEach(function(m) {
+    if (m.name !== memberName && m.color) {
+      colleagueColors.push(m.color);
+    }
+  });
+
+  // Генерация точек
+  pts.forEach(function(p) {
+    var dot = document.createElement("div");
+    dot.className = "pixel-dot";
+    // Позиционирование (в % от контейнера 100x100)
+    var left = 50 + p.x;
+    var top = 50 + p.y;
+    dot.style.left = left + "%";
+    dot.style.top = top + "%";
+
+    // Цвет: 80% основной, 20% цвета коллег
+    var useColleague = Math.random() < 0.2 && colleagueColors.length > 0;
+    var color = useColleague ? colleagueColors[Math.floor(Math.random() * colleagueColors.length)] : memberColor;
+
+    dot.style.backgroundColor = color;
+    dot.style.boxShadow = "0 0 12px " + color + ", 0 0 24px " + color;
+    dot.style.animationDelay = (Math.random() * 1) + "s";
+    container.appendChild(dot);
+  });
+
+  // Применяем класс для анимации формы
+  container.className = "pixel-art-container active pixel-" + templateName;
+
+  // Устанавливаем таймер на скрытие
+  if (pixelTimeout) clearTimeout(pixelTimeout);
+  pixelTimeout = setTimeout(function() {
+    hidePixelArt();
+  }, 5000);
+}
+
+function hidePixelArt() {
+  var container = document.getElementById("pixel-art-container");
+  container.classList.remove("active");
+  container.innerHTML = "";
+  if (pixelTimeout) {
+    clearTimeout(pixelTimeout);
+    pixelTimeout = null;
+  }
+}
+
+/* --- ХРАНИМ ДАННЫЕ --- */
+var currentData = [];
+
+/* --- ПОДСВЕТКА + ЗАПУСК АНИМАЦИИ --- */
+function highlightMember(name, el) {
+  // Если клик повторный по уже активной карточке — сбрасываем всё
+  if (el && el.classList.contains('member-card') && el.classList.contains('expanded')) {
+    resetHighlight();
+    return;
+  }
+
+  // 1. Сброс предыдущих состояний
+  document.querySelectorAll(".member-card").forEach(function(c){ 
+    c.classList.remove("active"); 
+    c.classList.remove("expanded");
+  });
+  document.getElementById("tree-svg").classList.remove("transparent");
+
+  // 2. Подсветка карточки
+  if (el && el.classList.contains('member-card')) {
