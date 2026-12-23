@@ -28,7 +28,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 .tree-bulb.dimmed{opacity:.25!important;animation:none}
 .tree-bulb.highlighted{transform:translate(-50%,-50%) scale(1.35);z-index:5}
 
-/* Анимации */
 @keyframes twinkle{0%{opacity:.85;filter:brightness(1)}100%{opacity:1;filter:brightness(1.5)}}
 @keyframes waveAnim {
   0%, 100% { opacity: 0.3; filter: brightness(0.8); transform: translate(-50%,-50%) scale(1); }
@@ -44,45 +43,24 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   100% { opacity: 0; transform: translate(-50%,-50%) scale(3); filter: brightness(3); }
 }
 
-/* Таймер */
 .timer-container {
-  margin-top: 25px;
-  padding: 15px;
-  background: rgba(11,19,43,.7);
-  border-radius: 16px;
-  border: 1px solid rgba(255,209,102,.3);
-  display: inline-block;
+  margin-top: 25px; padding: 15px; background: rgba(11,19,43,.7);
+  border-radius: 16px; border: 1px solid rgba(255,209,102,.3); display: inline-block;
 }
 .timer-title {
-  font-size: 0.9rem;
-  color: #a9bcd0;
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font-size: 0.9rem; color: #a9bcd0; margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 1px;
 }
 .timer-digits {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: #ffd166;
-  font-variant-numeric: tabular-nums;
+  font-size: 1.8rem; font-weight: bold; color: #ffd166; font-variant-numeric: tabular-nums;
 }
 .timer-digits span { color: #f8f9fa; font-size: 1.2rem; margin: 0 4px; }
 
-/* Кнопка переключения */
 .mode-toggle-btn {
-  margin-top: 20px;
-  background: rgba(255,209,102,0.15);
-  color: #ffd166;
-  border: 2px solid #ffd166;
-  padding: 10px 24px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 1rem;
-  transition: all 0.3s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  margin-top: 20px; background: rgba(255,209,102,0.15); color: #ffd166;
+  border: 2px solid #ffd166; padding: 10px 24px; border-radius: 30px;
+  cursor: pointer; font-weight: bold; font-size: 1rem; transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
 }
 .mode-toggle-btn:hover { background: rgba(255,209,102,0.3); }
 .mode-toggle-btn:active { transform: scale(0.95); }
@@ -101,13 +79,11 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 .section-title{font-size:1.6rem;margin:40px 0 20px;color:#fff}
 
-/* Сетка карточек */
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;text-align:left}
 .member-card{background:#1c2541;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;transition:transform .25s, box-shadow .25s;cursor:pointer}
 .member-card:hover{transform:translateY(-4px)}
 .member-card.active{outline:2px solid #ffd166;background:#243154}
 
-/* РАСКРЫТАЯ КАРТОЧКА: на всю ширину + поднимается наверх грида */
 .member-card.expanded {
   grid-column: 1 / -1;
   order: -1;
@@ -133,7 +109,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 #loading{color:#ffd166;font-size:1.1rem;margin:20px 0}
 #last-update{font-size:.8rem;color:#a9bcd0;margin-top:10px}
 
-/* ПИКСЕЛЬ-АРТ СЛОЙ */
 .pixel-art-container {
   position: absolute;
   top: 10%; left: 10%; right: 10%; bottom: 10%;
@@ -155,7 +130,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   opacity: 1;
 }
 
-/* Анимации для конкретных фигур */
 @keyframes heartbeat {
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
   15% { transform: translate(-50%, -50%) scale(1.3); }
@@ -163,12 +137,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   45% { transform: translate(-50%, -50%) scale(1.2); }
 }
 .pixel-heart .pixel-dot { animation: heartbeat 1.5s infinite; }
-
-@keyframes pacmanMouth {
-  0%, 100% { clip-path: polygon(100% 25%, 50% 50%, 100% 75%, 0 100%, 0 0); }
-  50% { clip-path: polygon(100% 0%, 50% 50%, 100% 100%, 0 100%, 0 0); }
-}
-/* Для Pacman-анимации будем использовать комбинацию: часть пикселей "вырезается" по кругу */
 
 @keyframes rotateSlow {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -186,7 +154,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
   50% { transform: translate(-50%, -50%) scale(1.25); }
 }
-.pixel-cupcake .pixel-dot, .pixel-orange .pixel-dot, .pixel-lime .pixel-dot, .pixel-flower .pixel-dot, .pixel-snowman .pixel-dot, .pixel-book .pixel-dot { animation: grow 2.5s infinite; }
+.pixel-cupcake .pixel-dot, .pixel-orange .pixel-dot, .pixel-lime .pixel-dot, .pixel-flower .pixel-dot, .pixel-snowman .pixel-dot, .pixel-book .pixel-dot, .pixel-hat .pixel-dot, .pixel-pacman .pixel-dot { animation: grow 2.5s infinite; }
 </style>
 </head>
 <body>
@@ -207,7 +175,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
           <polygon points="150,170 20,335 280,335" fill="#40916c"/>
           <polygon points="150,5 156,22 174,22 160,33 165,50 150,40 135,50 140,33 126,22 144,22" fill="#ffd166"/>
         </svg>
-        <!-- Контейнер для пиксель-арта -->
         <div class="pixel-art-container" id="pixel-art-container"></div>
       </div>
     </div>
@@ -353,122 +320,100 @@ async function fetchSheetText() {
 function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch(e) {} }
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
-/* --- ПИКСЕЛЬ-АРТ ГЕНЕРАТОРЫ И ШАБЛОНЫ --- */
-// Словарь шаблонов по цветам (hex -> имя шаблона)
+/* --- ШАБЛОНЫ ПИКСЕЛЬ-АРТА --- */
 var colorTemplates = {
-  "#ff0000": "heart",       // Киршина - сердце
-  "#ffff00": "pacman",      // Киршин - молния/Pacman
-  "#0000ff": "star",        // Булышева - звезда
-  "#00bfff": "snowflake",   // Хохлова - снежинка
-  "#9400d3": "hat",         // Модянов - шляпа
-  "#ff69b4": "cupcake",     // Осипова - кекс
-  "#ffa500": "orange",      // Препелица - апельсин
-  "#00ff00": "lime",        // Фролова - долька лайма
-  "#e6e6fa": "flower",      // Шипицына - цветок
-  "#ffffff": "snowman",     // Ивлев - снеговик
-  "#808000": "book",        // Щебенев - книга
-  "#ffd700": "crown",       // Полякова - корона
-  "#228b22": "tree"         // Охотников - ёлка
+  "#ff0000": "heart",
+  "#ffff00": "pacman",
+  "#0000ff": "star",
+  "#00bfff": "snowflake",
+  "#9400d3": "hat",
+  "#ff69b4": "cupcake",
+  "#ffa500": "orange",
+  "#00ff00": "lime",
+  "#e6e6fa": "flower",
+  "#ffffff": "snowman",
+  "#808000": "book",
+  "#ffd700": "crown",
+  "#228b22": "tree"
 };
 
-// Генерирует массив координат пикселей (x,y) в диапазоне [-50..50] для каждого шаблона.
-// Количество пикселей подбирается адаптивно.
 function generateShape(templateName) {
   var pts = [];
-  // Используем сетку 15x15 и фильтруем по формуле
   var size = 15;
   var step = 100 / size;
   for (var i = 0; i < size; i++) {
     for (var j = 0; j < size; j++) {
-      var x = -50 + i * step + step / 2; // от -50 до 50
+      var x = -50 + i * step + step / 2;
       var y = -50 + j * step + step / 2;
-      // Нормализуем в [-1, 1]
       var nx = x / 50;
       var ny = y / 50;
       var keep = false;
 
       if (templateName === 'heart') {
-        // Формула сердца: (x^2 + y^2 - 1)^3 - x^2 * y^3 <= 0
         var a = nx * nx + ny * ny - 1;
         keep = (a * a * a - nx * nx * ny * ny * ny) <= 0;
       } 
       else if (templateName === 'pacman') {
-        // Круг с вырезанным ртом (справа)
         var r = Math.sqrt(nx * nx + ny * ny);
         var ang = Math.atan2(ny, nx);
-        // Рот открыт вправо (angle ~ 0), вырезаем ±0.5 рад
         keep = (r <= 0.9) && (Math.abs(ang) > 0.5);
       }
       else if (templateName === 'star') {
-        // 5-конечная звезда (приблизительно)
         var ang = Math.atan2(ny, nx);
         var r = Math.sqrt(nx * nx + ny * ny);
         var starR = 0.4 + 0.5 * Math.abs(Math.cos(2.5 * ang));
         keep = r <= starR;
       }
       else if (templateName === 'snowflake') {
-        // Снежинка: 6 лучей
         var ang = Math.atan2(ny, nx);
         var r = Math.sqrt(nx * nx + ny * ny);
         var angleMod = Math.abs(((ang + Math.PI) % (Math.PI / 3)) - Math.PI / 6);
         keep = (r <= 0.9) && (angleMod < 0.1 || r < 0.3);
       }
       else if (templateName === 'hat') {
-        // Шляпа: треугольник + поля
         keep = (ny > -0.5 && ny < 0.2 && Math.abs(nx) < 0.5 - ny * 0.8) || (ny > 0.2 && ny < 0.4 && Math.abs(nx) < 0.9);
       }
       else if (templateName === 'cupcake') {
-        // Кекс: основание + верх
         keep = (ny > 0.3 && ny < 0.8 && Math.abs(nx) < 0.5) || (ny > -0.4 && ny <= 0.3 && Math.abs(nx) < 0.7 - ny * 0.5);
       }
       else if (templateName === 'orange') {
-        // Апельсин: круг
         keep = Math.sqrt(nx * nx + ny * ny) <= 0.85;
       }
       else if (templateName === 'lime') {
-        // Долька лайма: полукруг
         keep = (Math.sqrt(nx * nx + ny * ny) <= 0.85) && (ny >= 0);
       }
       else if (templateName === 'flower') {
-        // Цветок: 5 лепестков
         var ang = Math.atan2(ny, nx);
         var r = Math.sqrt(nx * nx + ny * ny);
         var petal = 0.5 + 0.35 * Math.cos(5 * ang);
         keep = r <= petal;
       }
       else if (templateName === 'snowman') {
-        // Снеговик: 2 круга + голова
         var d1 = Math.sqrt(nx * nx + (ny - 0.5) * (ny - 0.5));
         var d2 = Math.sqrt(nx * nx + (ny + 0.1) * (ny + 0.1));
         var d3 = Math.sqrt(nx * nx + (ny + 0.6) * (ny + 0.6));
         keep = d1 < 0.4 || d2 < 0.3 || d3 < 0.2;
       }
       else if (templateName === 'book') {
-        // Книга: прямоугольник с разрезом
         keep = (Math.abs(nx) < 0.8 && Math.abs(ny) < 0.6) && !(Math.abs(nx) < 0.1 && Math.abs(ny) > 0.5);
       }
       else if (templateName === 'crown') {
-        // Корона: зубцы сверху
         keep = (ny > -0.4 && ny < 0.6) && (Math.abs(nx) < 0.8) && !((ny < -0.1) && (Math.abs(nx) > 0.5) && (ny < -0.2) || (Math.sin(nx * 10) < -0.5));
       }
       else if (templateName === 'tree') {
-        // Ёлка: треугольник
         keep = (ny > -0.8 && ny < 0.8) && (Math.abs(nx) < (0.9 - (ny + 0.8) * 0.9));
       }
       else {
-        // По умолчанию — круг
         keep = Math.sqrt(nx * nx + ny * ny) <= 0.7;
       }
 
-      if (keep) {
-        pts.push({ x: x, y: y });
-      }
+      if (keep) pts.push({ x: x, y: y });
     }
   }
   return pts;
 }
 
-/* --- ПОКАЗ ПИКСЕЛЬ-АРТА --- */
+/* --- ПИКСЕЛЬ-АРТ ПОКАЗ --- */
 var pixelTimeout = null;
 
 function showPixelArt(memberName, memberColor) {
@@ -476,31 +421,22 @@ function showPixelArt(memberName, memberColor) {
   container.innerHTML = "";
   container.classList.remove("active");
 
-  // Определяем шаблон по цвету участника
   var templateName = colorTemplates[memberColor.toLowerCase()] || "star";
 
   var pts = generateShape(templateName);
   if (pts.length === 0) return;
 
-  // Подготовка цветов коллег
   var colleagueColors = [];
   currentData.forEach(function(m) {
-    if (m.name !== memberName && m.color) {
-      colleagueColors.push(m.color);
-    }
+    if (m.name !== memberName && m.color) colleagueColors.push(m.color);
   });
 
-  // Генерация точек
   pts.forEach(function(p) {
     var dot = document.createElement("div");
     dot.className = "pixel-dot";
-    // Позиционирование (в % от контейнера 100x100)
-    var left = 50 + p.x;
-    var top = 50 + p.y;
-    dot.style.left = left + "%";
-    dot.style.top = top + "%";
+    dot.style.left = (50 + p.x) + "%";
+    dot.style.top = (50 + p.y) + "%";
 
-    // Цвет: 80% основной, 20% цвета коллег
     var useColleague = Math.random() < 0.2 && colleagueColors.length > 0;
     var color = useColleague ? colleagueColors[Math.floor(Math.random() * colleagueColors.length)] : memberColor;
 
@@ -510,43 +446,369 @@ function showPixelArt(memberName, memberColor) {
     container.appendChild(dot);
   });
 
-  // Применяем класс для анимации формы
   container.className = "pixel-art-container active pixel-" + templateName;
 
-  // Устанавливаем таймер на скрытие
   if (pixelTimeout) clearTimeout(pixelTimeout);
-  pixelTimeout = setTimeout(function() {
-    hidePixelArt();
-  }, 5000);
+  pixelTimeout = setTimeout(function() { hidePixelArt(); }, 5000);
 }
 
 function hidePixelArt() {
   var container = document.getElementById("pixel-art-container");
   container.classList.remove("active");
   container.innerHTML = "";
-  if (pixelTimeout) {
-    clearTimeout(pixelTimeout);
-    pixelTimeout = null;
-  }
+  if (pixelTimeout) { clearTimeout(pixelTimeout); pixelTimeout = null; }
 }
 
-/* --- ХРАНИМ ДАННЫЕ --- */
+/* --- ДАННЫЕ --- */
 var currentData = [];
 
-/* --- ПОДСВЕТКА + ЗАПУСК АНИМАЦИИ --- */
 function highlightMember(name, el) {
-  // Если клик повторный по уже активной карточке — сбрасываем всё
   if (el && el.classList.contains('member-card') && el.classList.contains('expanded')) {
     resetHighlight();
     return;
   }
 
-  // 1. Сброс предыдущих состояний
   document.querySelectorAll(".member-card").forEach(function(c){ 
-    c.classList.remove("active"); 
-    c.classList.remove("expanded");
+    c.classList.remove("active"); c.classList.remove("expanded");
   });
   document.getElementById("tree-svg").classList.remove("transparent");
 
-  // 2. Подсветка карточки
   if (el && el.classList.contains('member-card')) {
+    el.classList.add("active", "expanded");
+  } else {
+    var card = findCard(name);
+    if (card) card.classList.add("active", "expanded");
+  }
+
+  document.getElementById("tree-svg").classList.add("transparent");
+
+  document.querySelectorAll(".mini-bulb").forEach(function(b){
+    if (b.dataset.owner === name) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
+    else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
+  });
+  document.querySelectorAll(".tree-bulb").forEach(function(b){
+    if (b.dataset.owner === name) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
+    else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
+  });
+  document.getElementById("reset-filter").style.display = "inline-block";
+
+  // Поиск участника и запуск анимации
+  for (var i = 0; i < currentData.length; i++) {
+    if (currentData[i].name === name) {
+      showPixelArt(name, currentData[i].color);
+      break;
+    }
+  }
+}
+
+function resetHighlight() {
+  document.querySelectorAll(".member-card").forEach(function(c){ 
+    c.classList.remove("active"); c.classList.remove("expanded");
+  });
+  document.getElementById("tree-svg").classList.remove("transparent");
+  document.querySelectorAll(".mini-bulb").forEach(function(b){ b.classList.remove("dimmed","highlighted"); });
+  document.querySelectorAll(".tree-bulb").forEach(function(b){ b.classList.remove("dimmed","highlighted"); });
+  document.getElementById("reset-filter").style.display = "none";
+  hidePixelArt();
+}
+
+function getSeededRandom(seed) {
+  var x = Math.sin(seed++) * 10000;
+  return x - Math.floor(x);
+}
+
+function draw(data) {
+  currentData = data;
+  var sceneInner = document.getElementById("tree-scene-inner");
+  var bg = document.getElementById("bg-garland");
+  var grid = document.getElementById("team-grid");
+
+  bg.innerHTML = "";
+  sceneInner.querySelectorAll(".tree-bulb").forEach(function(n){ n.remove(); });
+  grid.innerHTML = "";
+  resetHighlight();
+
+  var activeData = [];
+  data.forEach(function(m) { if (m.bulbs > 0) activeData.push(m); });
+
+  document.getElementById("team-count").innerText = activeData.length;
+  
+  var totalBulbs = 0;
+  activeData.forEach(function(m){ totalBulbs += m.bulbs; });
+  document.getElementById("total-bulbs").innerText = totalBulbs;
+
+  var garlandBulbsCount = 0;
+  activeData.forEach(function(m) { if (m.bulbs > 1) garlandBulbsCount += (m.bulbs - 1); });
+
+  if (garlandBulbsCount > 0) {
+    
+    var allBulbsForGarland = [];
+    activeData.forEach(function(m){
+      if (m.bulbs > 1) {
+        for (var j = 1; j < m.bulbs; j++) {
+          allBulbsForGarland.push({ name: m.name, color: m.color, id: m.name + "-" + j });
+        }
+      }
+    });
+
+    var H_WIRES = 23;
+    var PADDING = 2;
+    var SAG = 2.0;
+    var SLOTS_PER_WIRE = 30;
+
+    var svgNS = "http://www.w3.org/2000/svg";
+    var wireSvg = document.createElementNS(svgNS, "svg");
+    wireSvg.setAttribute("viewBox", "0 0 100 100");
+    wireSvg.setAttribute("preserveAspectRatio", "none");
+    wireSvg.style.position = "absolute";
+    wireSvg.style.top = "0"; wireSvg.style.left = "0";
+    wireSvg.style.width = "100%"; wireSvg.style.height = "100%";
+    wireSvg.style.overflow = "visible";
+    bg.appendChild(wireSvg);
+
+    var wires = [];
+    for (var h = 0; h < H_WIRES; h++) {
+      var y = PADDING + (h / (H_WIRES - 1)) * (100 - 2 * PADDING);
+      var sag = SAG * (0.7 + Math.random() * 0.6);
+      wires.push({ y: y, sag: sag });
+
+      var p = document.createElementNS(svgNS, "path");
+      p.setAttribute("d", "M " + PADDING + " " + y + " Q 50 " + (y + sag) + " " + (100 - PADDING) + " " + y);
+      p.setAttribute("stroke", "rgba(255,255,255,0.10)");
+      p.setAttribute("stroke-width", "0.5");
+      p.setAttribute("fill", "none");
+      p.setAttribute("vector-effect", "non-scaling-stroke");
+      wireSvg.appendChild(p);
+    }
+
+    var allSlots = [];
+    for (var w = 0; w < H_WIRES; w++) {
+      var wire = wires[w];
+      for (var s = 0; s < SLOTS_PER_WIRE; s++) {
+        var t = 0.02 + (s / (SLOTS_PER_WIRE - 1)) * 0.96; 
+        var x = PADDING + t * (100 - 2 * PADDING);
+        var sagOffset = wire.sag * 4 * t * (1 - t);
+        var y = wire.y + sagOffset;
+        allSlots.push({ x: x, y: y, color: null });
+      }
+    }
+
+    for (var k = 0; k < allBulbsForGarland.length; k++) {
+      var b = allBulbsForGarland[k];
+      
+      var seed = 0;
+      for (var charIdx = 0; charIdx < b.id.length; charIdx++) { seed += b.id.charCodeAt(charIdx); }
+      
+      var startIndex = Math.floor(getSeededRandom(seed) * allSlots.length);
+      var slotIndex = startIndex;
+      var found = false;
+      
+      for (var attempt = 0; attempt < allSlots.length; attempt++) {
+        if (allSlots[slotIndex].color === null) {
+          var isColorTooClose = false;
+          
+          for (var checkIdx = 0; checkIdx < allSlots.length; checkIdx++) {
+            if (allSlots[checkIdx].color === b.color) {
+              var dx = Math.abs(allSlots[checkIdx].x - allSlots[slotIndex].x);
+              var dy = Math.abs(allSlots[checkIdx].y - allSlots[slotIndex].y);
+              
+              if (dx < 7 && dy < 5) {
+                isColorTooClose = true;
+                break;
+              }
+            }
+          }
+
+          if (!isColorTooClose) {
+            found = true;
+            break;
+          }
+        }
+        slotIndex = (slotIndex + 1) % allSlots.length;
+      }
+
+      if (!found) {
+         slotIndex = startIndex;
+         var fallbackAttempts = 0;
+         while (allSlots[slotIndex].color !== null && fallbackAttempts < allSlots.length) {
+            slotIndex = (slotIndex + 1) % allSlots.length;
+            fallbackAttempts++;
+         }
+         if (allSlots[slotIndex].color !== null) continue; 
+      }
+
+      allSlots[slotIndex].color = b.color;
+      allSlots[slotIndex].owner = b.name;
+      
+      var dot = document.createElement("div");
+      dot.className = "mini-bulb";
+      dot.dataset.owner = b.name;
+      dot.style.left = allSlots[slotIndex].x + "%"; 
+      dot.style.top = allSlots[slotIndex].y + "%";
+      dot.style.backgroundColor = b.color;
+      dot.style.boxShadow = "0 0 10px " + b.color + ", 0 0 20px " + b.color;
+      
+      dot.style.animation = "twinkle " + (1.5 + Math.random() * 1.5) + "s infinite alternate";
+      dot.style.animationDelay = (Math.random() * 2) + "s";
+      
+      bg.appendChild(dot);
+    }
+  }
+
+  var ranked = activeData.slice().sort(function(a,b){ return b.bulbs - a.bulbs; });
+  
+  if (ranked.length > 0) {
+    var tiers;
+    if (ranked.length <= 3) tiers = [ranked.slice(0,3)];
+    else if (ranked.length <= 7) tiers = [ranked.slice(0,3), ranked.slice(3)];
+    else tiers = [ranked.slice(0,3), ranked.slice(3,7), ranked.slice(7)];
+
+    var tierY = [{min:15,max:33},{min:38,max:57},{min:62,max:84}];
+    function halfWidthAt(y) { return Math.max(0.5, (y - 8) * 0.42); }
+    var maxB = 1;
+    activeData.forEach(function(d){ if (d.bulbs > maxB) maxB = d.bulbs; });
+
+    var sceneWidth = sceneInner.clientWidth; 
+
+    tiers.forEach(function(group, tierIdx) {
+      if (!group.length) return;
+      var yr = tierY[tierIdx] || tierY[2];
+      group.forEach(function(m, i) {
+        
+        var t = group.length === 1 ? 0.5 : i / (group.length - 1);
+        var y = yr.min + t * (yr.max - yr.min);
+        var hw = halfWidthAt(y);
+        var inner = hw * 0.85;
+        var x;
+        if (group.length === 1) x = 50;
+        else x = 50 - inner + (i / (group.length - 1)) * (inner * 2);
+        
+        var ratio = maxB > 0 ? m.bulbs / maxB : 0;
+        var size = Math.round((sceneWidth * 0.025) + (ratio * sceneWidth * 0.025)); 
+        
+        var el = document.createElement("div");
+        el.className = "tree-bulb";
+        el.dataset.owner = m.name;
+        el.style.left = x + "%"; el.style.top = y + "%";
+        el.style.width = size + "px"; el.style.height = size + "px";
+        el.style.background = m.color;
+        el.style.boxShadow = "0 0 15px " + m.color + ", 0 0 30px " + m.color;
+        el.title = m.name + " • " + m.bulbs + " огоньков";
+        el.style.animationDelay = (Math.random() * 2) + "s";
+        el.addEventListener("click", function(){ highlightMember(m.name, findCard(m.name)); });
+        sceneInner.appendChild(el);
+      });
+    });
+  }
+
+  ranked.forEach(function (m) {
+    var card = document.createElement("div");
+    card.className = "member-card";
+    card.dataset.owner = m.name;
+    card.style.borderTop = "4px solid " + m.color;
+    
+    card.addEventListener("click", function (e) { 
+      e.stopPropagation();
+      if (card.classList.contains("expanded")) {
+        resetHighlight();
+      } else {
+        highlightMember(m.name, card);
+      }
+    });
+    
+    var avatarHtml = m.photo
+      ? '<img src="' + encodeURI(m.photo) + '" class="avatar" style="border-color:' + m.color + '" alt="' + m.name + '" loading="lazy">'
+      : '<div class="avatar" style="border-color:' + m.color + ';color:' + m.color + '">' + m.name.charAt(0).toUpperCase() + '</div>';
+    var wishHtml = m.wish ? '<div class="wish-box">«' + m.wish + '»</div>' : '';
+    card.innerHTML =
+      '<div class="member-header">' + avatarHtml +
+        '<div class="member-info"><h3>' + m.name + '</h3>' +
+        '<span class="habit-tag">🎯 ' + m.habit + '</span></div></div>' +
+      '<div class="bulb-counter">' +
+        '<span class="color-dot" style="background:' + m.color + ';box-shadow:0 0 6px ' + m.color + '"></span>' +
+        '<span>Зажжено лампочек: ' + m.bulbs + '</span></div>' +
+      wishHtml;
+    grid.appendChild(card);
+  });
+
+  document.getElementById("last-update").innerText = "Обновлено: " + new Date().toLocaleTimeString("ru-RU");
+  
+  if (currentModeIndex !== 0) {
+    applyMode(modes[currentModeIndex].id);
+    document.getElementById('mode-toggle').innerHTML = modes[currentModeIndex].name + ' режим';
+  }
+}
+
+function findCard(name) {
+  var cards = document.querySelectorAll(".member-card");
+  for (var i = 0; i < cards.length; i++) {
+    if (cards[i].dataset.owner === name) return cards[i];
+  }
+  return cards[0];
+}
+
+var lastDataHash = "";
+var isLoading = false;
+
+async function loadAndRender() {
+  if (isLoading) return;
+  isLoading = true;
+
+  if (!lastDataHash) {
+    var cached = loadCache();
+    if (cached && cached.length) {
+      document.getElementById("loading").style.display = "none";
+      draw(cached);
+      lastDataHash = JSON.stringify(cached);
+    }
+  }
+
+  try {
+    var txt = await fetchSheetText();
+    var rows = parseCSV(txt);
+    var data = [];
+    for (var i = 1; i < rows.length; i++) {
+      var row = rows[i];
+      if (row && row[0]) {
+        data.push({
+          name: row[0],
+          color: (row[1] && row[1].startsWith("#")) ? row[1] : "#ffd166",
+          bulbs: parseInt(row[2], 10) || 0,
+          habit: row[3] || "Полезная привычка",
+          photo: row[4] || "",
+          wish: row[5] || ""
+        });
+      }
+    }
+    var h = JSON.stringify(data);
+    if (h !== lastDataHash) {
+      lastDataHash = h;
+      saveCache(data);
+      document.getElementById("loading").style.display = "none";
+      draw(data);
+    }
+  } catch (e) {
+    if (!lastDataHash) {
+      document.getElementById("loading").style.display = "block";
+      document.getElementById("loading").innerText = "😔 Не удалось зажечь огоньки. Попробуйте обновить страницу.";
+    }
+  } finally {
+    isLoading = false;
+  }
+}
+
+var refreshTimer = null;
+function startAutoRefresh() { if (!refreshTimer) refreshTimer = setInterval(loadAndRender, 600000); }
+function stopAutoRefresh() { if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; } }
+
+document.getElementById("reset-filter").addEventListener("click", resetHighlight);
+loadAndRender();
+startAutoRefresh();
+
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) stopAutoRefresh();
+  else { loadAndRender(); startAutoRefresh(); }
+});
+</script>
+</body>
+</html>
