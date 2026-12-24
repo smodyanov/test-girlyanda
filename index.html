@@ -10,6 +10,7 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at top,#1
 .container{max-width:1000px;margin:0 auto;text-align:center}
 h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(255,209,102,.4)}
 .subtitle{color:#a9bcd0;margin-bottom:20px;font-size:1.1rem}
+
 .top-pixel-bar { margin-bottom: 20px; }
 .pixel-btn {
   background: rgba(120, 200, 255, 0.15); color: #78c8ff;
@@ -19,19 +20,24 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 }
 .pixel-btn:hover { background: rgba(120, 200, 255, 0.3); transform: scale(1.05); }
 .pixel-btn:active { transform: scale(0.95); }
+
 .tree-section{background:rgba(28,37,65,.6);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 20px;margin-bottom:30px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .tree-scene-wrap{width:100%;max-width:680px;margin:0 auto}
 .tree-scene{position:relative;width:100%;padding-bottom:131.25%}
 .tree-scene-inner{position:absolute;top:0;left:0;right:0;bottom:0}
+
 .bg-garland{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:visible}
 .tree-svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;transition:opacity 0.4s ease;}
 .tree-svg.transparent { opacity: 0.15; }
+
 .mini-bulb{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s,opacity .3s,box-shadow .3s;cursor:pointer;z-index:0;pointer-events:auto}
 .mini-bulb.dimmed{opacity:.08!important;animation:none!important}
 .mini-bulb.highlighted{transform:translate(-50%,-50%) scale(2.2);z-index:3; box-shadow:0 0 20px currentColor, 0 0 40px currentColor!important;}
+
 .tree-bulb{position:absolute;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s,box-shadow .3s, opacity .3s;cursor:pointer;z-index:2;animation:twinkle 2.5s infinite alternate;}
 .tree-bulb.dimmed{opacity:.25!important;animation:none}
 .tree-bulb.highlighted{transform:translate(-50%,-50%) scale(1.35);z-index:5}
+
 @keyframes twinkle{0%{opacity:.85;filter:brightness(1)}100%{opacity:1;filter:brightness(1.5)}}
 @keyframes waveAnim {
   0%, 100% { opacity: 0.3; filter: brightness(0.8); transform: translate(-50%,-50%) scale(1); }
@@ -46,10 +52,12 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   90% { opacity: 1; transform: translate(-50%,-50%) scale(2.5); filter: brightness(3) drop-shadow(0 0 15px white); }
   100% { opacity: 0; transform: translate(-50%,-50%) scale(3); filter: brightness(3); }
 }
+
 .timer-container { margin-top: 25px; padding: 15px; background: rgba(11,19,43,.7); border-radius: 16px; border: 1px solid rgba(255,209,102,.3); display: inline-block; }
 .timer-title { font-size: 0.9rem; color: #a9bcd0; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
 .timer-digits { font-size: 1.8rem; font-weight: bold; color: #ffd166; font-variant-numeric: tabular-nums; }
 .timer-digits span { color: #f8f9fa; font-size: 1.2rem; margin: 0 4px; }
+
 .mode-toggle-btn {
   margin-top: 20px; background: rgba(255,209,102,0.15); color: #ffd166;
   border: 2px solid #ffd166; padding: 10px 24px; border-radius: 30px;
@@ -58,13 +66,17 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 }
 .mode-toggle-btn:hover { background: rgba(255,209,102,0.3); }
 .mode-toggle-btn:active { transform: scale(0.95); }
+
 .stats-bar{display:flex;justify-content:center;gap:20px;margin-top:25px;flex-wrap:wrap}
 .stat-box{ flex:1 1 160px; max-width:220px; background:rgba(11,19,43,.7); padding:15px 10px; border-radius:12px; border:1px solid rgba(255,209,102,.3); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; }
 .stat-number{font-size:1.8rem;font-weight:bold;color:#ffd166;line-height:1.1}
 .stat-label{font-size:0.9rem;color:#a9bcd0;line-height:1.2}
+
 .filter-hint{margin-top:20px;font-size:.9rem;color:#a9bcd0}
 .reset-btn{display:none;margin:12px auto 0;background:#ffd166;color:#0b132b;border:none;padding:8px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:.9rem}
+
 .section-title{font-size:1.6rem;margin:40px 0 20px;color:#fff}
+
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;text-align:left}
 .member-card{background:#1c2541;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;transition:transform .25s, box-shadow .25s;cursor:pointer}
 .member-card:hover{transform:translateY(-4px)}
@@ -76,6 +88,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 .member-card.expanded .habit-tag { font-size:1rem; }
 .member-card.expanded .bulb-counter { font-size:1.1rem; padding:10px 18px; }
 .member-card.expanded .wish-box { font-size:1.15rem; padding:20px; line-height:1.6; }
+
 .member-header{display:flex;align-items:center;gap:15px}
 .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex-shrink:0;background:#2b3a67;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:bold;transition:width .25s,height .25s,font-size .25s}
 .member-info h3{margin:0 0 4px 0;font-size:1.15rem;transition:font-size .25s}
@@ -85,37 +98,19 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 .wish-box{background:rgba(255,255,255,.05);padding:12px;border-radius:10px;font-size:.92rem;line-height:1.4;color:#e0e6ed;font-style:italic;margin-top:auto;transition:font-size .25s,padding .25s,line-height .25s}
 #loading{color:#ffd166;font-size:1.1rem;margin:20px 0}
 #last-update{font-size:.8rem;color:#a9bcd0;margin-top:10px}
+
+/* Пиксель-арт слой */
 .pixel-art-svg {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   z-index: 12; pointer-events: none; display: none; opacity: 0;
   transition: opacity 0.4s ease;
 }
 .pixel-art-svg.active { display: block; opacity: 1; }
-@keyframes pxBlink {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 1; }
-}
-/* Анимации для лампочки: зажигание изнутри и лучи */
-@keyframes bulbGlow {
-  0%   { opacity: 0.1; filter: brightness(0.5); }
-  30%  { opacity: 1; filter: brightness(2.2); }
-  100% { opacity: 1; filter: brightness(1.3); }
-}
-@keyframes bulbRay {
-  0%, 100% { opacity: 0.1; }
-  50% { opacity: 0.9; filter: brightness(2); }
-}
-@keyframes pageFlip {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  50% { transform: translateY(-1px) scaleY(0.85); }
-}
-/* Вращение клевера */
-@keyframes spinY {
-  0% { transform: scaleX(1); }
-  25% { transform: scaleX(0.4); }
-  50% { transform: scaleX(-1); }
-  75% { transform: scaleX(-0.4); }
-  100% { transform: scaleX(1); }
+
+@keyframes flow {
+  0%, 100% { opacity: 0.15; filter: brightness(0.6); }
+  45% { opacity: 1; filter: brightness(2.4); }
+  60% { opacity: 0.4; filter: brightness(1.2); }
 }
 </style>
 </head>
@@ -167,7 +162,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
     <button class="mode-toggle-btn" id="mode-toggle" onclick="cycleMode()">✨ Спокойный режим</button>
   </div>
 
-  <div class="filter-hint">💡 Клик по карточке/лампочке — подсветка огоньков. Кнопка «Pixel Art» — светящаяся фигура</div>
+  <div class="filter-hint">💡 Клик по карточке/лампочке — подсветка огоньков. Кнопка «Pixel Art» — фигура участника</div>
   <button class="reset-btn" id="reset-filter">Показать все огоньки</button>
   <div id="last-update"></div>
 </div>
@@ -178,7 +173,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v29";
+var CACHE_KEY = "garland_data_v30";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -218,7 +213,7 @@ function cycleMode() {
 
 function applyMode(modeId) {
   var bulbs = document.querySelectorAll(".mini-bulb");
-  bulbs.forEach((b) => {
+  bulbs.forEach(function(b) {
     b.style.animation = "none";
     b.style.animationDelay = "0s";
     if (modeId === 'default') {
@@ -234,7 +229,7 @@ function applyMode(modeId) {
     } else if (modeId === 'random') {
       var dur = 1 + Math.random() * 1.5; 
       var del = Math.random() * 3;       
-      b.style.animation = `sparkleAnim ${dur}s infinite`;
+      b.style.animation = "sparkleAnim " + dur + "s infinite";
       b.style.animationDelay = del + "s";
     }
   });
@@ -286,552 +281,652 @@ function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 /* ============================================================
-   ФИГУРЫ
+   ПИКСЕЛЬ-АРТ: ВСЕ 13 ФИГУР ИЗ БАНКА
    ============================================================ */
-var SHAPES = {
-  heart: {
-    path: "M 50 88 C 20 65, 5 45, 5 28 C 5 12, 18 4, 30 4 C 40 4, 47 10, 50 18 C 53 10, 60 4, 70 4 C 82 4, 95 12, 95 28 C 95 45, 80 65, 50 88 Z",
-    extraColor: null,
-    anim: "heart"
-  },
-  bulb: {
-    // Стекло лампочки (груша)
-    path: "M 50 8 C 36 8, 28 22, 28 38 C 28 52, 38 60, 42 68 L 58 68 C 62 60, 72 52, 72 38 C 72 22, 64 8, 50 8 Z",
-    extraColor: "#9e9e9e",
-    extraPath: "M 42 68 L 58 68 L 58 88 L 42 88 Z M 42 78 L 58 78",
-    anim: "bulb",
-    special: "bulb"
-  },
-  diamond: {
-    path: "M 50 6 L 82 36 L 50 94 L 18 36 Z M 18 36 L 82 36 M 50 6 L 38 36 L 50 94 L 62 36 L 50 6",
-    extraColor: "#ffffff",
-    anim: "radial"
-  },
-  snowflake: {
-    path: "M 50 4 L 50 96 M 5 50 L 95 50 M 18 18 L 82 82 M 82 18 L 18 82 M 30 30 L 30 20 M 30 30 L 20 30 M 70 30 L 70 20 M 70 30 L 80 30 M 30 70 L 30 80 M 30 70 L 20 70 M 70 70 L 70 80 M 70 70 L 80 70 M 40 40 L 34 34 M 60 40 L 66 34 M 40 60 L 34 66 M 60 60 L 66 66",
-    extraColor: "#ffffff",
-    anim: "clock"
-  },
-  text: {
-    path: "M 0 40 L 100 40 L 100 60 L 0 60 Z",
-    extraColor: null,
-    anim: "text",
-    isText: true
-  },
-  flamingo: {
-    // Фламинго в полный рост на одной ноге: тело, длинная шея, клюв, одна нога, вторая подогнута
-    path: "M 40 6 C 32 6, 28 14, 30 22 L 20 30 L 16 44 L 22 56 L 40 58 L 52 54 L 56 42 L 52 30 L 46 22 C 48 14, 44 6, 40 6 Z M 40 58 L 40 80 L 36 92 L 44 92 L 42 80 M 44 58 L 48 70 M 30 30 L 22 32 M 48 22 L 52 16",
-    extraColor: "#000000",
-    extraPath: "M 38 12 A 2.5 2.5 0 1 1 37.9 12",
-    anim: "up"
-  },
-  tea: {
-    // Кружка чая с паром
-    path: "M 26 42 L 70 42 L 66 86 L 30 86 Z M 70 50 C 80 50, 80 70, 70 70",
-    extraColor: "#ffffff",
-    extraPath: "M 38 30 C 36 24, 42 20, 40 14 M 50 30 C 48 24, 54 20, 52 14 M 62 30 C 60 24, 66 20, 64 14",
-    anim: "up"
-  },
-  tulip: {
-    // Бутон тюльпана + стебель + листья
-    path: "M 50 6 C 44 6, 38 12, 38 22 C 38 32, 46 36, 50 36 C 54 36, 62 32, 62 22 C 62 12, 56 6, 50 6 Z",
-    extraColor: "#228b22",
-    extraPath: "M 50 36 L 50 92 M 50 60 C 34 54, 28 40, 28 40 C 30 56, 42 64, 50 64 M 50 60 C 66 54, 72 40, 72 40 C 70 56, 58 64, 50 64",
-    anim: "clock"
-  },
-  snowman: {
-    // Снеговик: 3 шара, морковка смещена вбок на голове
-    path: "M 50 16 A 14 14 0 1 1 49.9 16 Z M 50 46 A 20 20 0 1 1 49.9 46 Z M 50 82 A 22 22 0 1 1 49.9 82 Z",
-    extraColor: "#ffa500",
-    extraPath: "M 44 14 L 34 14 L 44 20 Z", // морковка смотрит влево, смещена
-    anim: "down"
-  },
-  book: {
-    // Книга (вид сбоку): толстая обложка, листы волной
-    path: "M 10 40 L 90 40 L 90 90 L 10 90 Z M 10 40 L 10 96 M 90 40 L 90 96 M 16 50 L 84 50 M 16 58 L 84 58 M 16 66 L 84 66 M 16 74 L 84 74 M 16 82 L 84 82",
-    extraColor: "#8B4513",
-    extraPath: "M 10 40 L 90 40",
-    anim: "book",
-    special: "book"
-  },
-  crown: {
-    path: "M 12 78 L 12 32 L 28 52 L 50 20 L 72 52 L 88 32 L 88 78 Z M 12 78 L 88 78",
-    extraColor: "#ff0000",
-    extraPath: "M 50 40 A 3 3 0 1 1 49.9 40 M 25 66 A 3 3 0 1 1 24.9 66 M 75 66 A 3 3 0 1 1 74.9 66",
-    extraColor2: "#0000ff",
-    extraPath2: "M 38 58 A 2.5 2.5 0 1 1 37.9 58 M 62 58 A 2.5 2.5 0 1 1 61.9 58",
-    anim: "rays"
-  },
-  clover: {
-    // Четырёхлистный клевер (вращается вокруг вертикальной оси)
-    path: "M 50 50 C 35 35, 20 50, 35 65 C 20 80, 35 95, 50 80 C 65 95, 80 80, 65 65 C 80 50, 65 35, 50 50 Z",
-    extraColor: "#228b22",
-    extraPath: "M 50 50 L 50 98",
-    anim: "spin",
-    special: "clover"
-  },
-  orange: {
-    // Апельсин + листик
-    path: "M 50 12 A 38 38 0 1 1 49.9 12 Z",
-    extraColor: "#228b22",
-    extraPath: "M 50 14 L 62 8 L 58 18 Z",
-    anim: "radial"
-  }
-};
 
-var colorTemplates = {
-  "#ff0000": "heart",
-  "#ffff00": "bulb",
-  "#0000ff": "diamond",
-  "#00bfff": "snowflake",
-  "#9400d3": "text",
-  "#ff69b4": "flamingo",
-  "#ffa500": "orange",
-  "#00ff00": "tea",
-  "#e6e6fa": "tulip",
-  "#ffffff": "snowman",
-  "#808000": "book",
-  "#ffd700": "crown",
-  "#228b22": "clover"
-};
-
-function getPointsAlongPath(pathD, step) {
-  var svgNS = "http://www.w3.org/2000/svg";
-  var temp = document.createElementNS(svgNS, "path");
-  temp.setAttribute("d", pathD);
-  temp.style.visibility = "hidden";
-  temp.style.position = "absolute";
-  document.body.appendChild(temp);
-  var totalLen = temp.getTotalLength();
-  var pts = [];
-  var n = Math.max(20, Math.floor(totalLen / step));
-  for (var i = 0; i <= n; i++) {
-    var len = (i / n) * totalLen;
-    var p = temp.getPointAtLength(len);
-    pts.push({ x: p.x, y: p.y });
+// Утилиты
+function isPointInPolygon(px, py, poly) {
+  var inside = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    var xi = poly[i].x, yi = poly[i].y;
+    var xj = poly[j].x, yj = poly[j].y;
+    var intersect = ((yi > py) !== (yj > py)) &&
+      (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
+    if (intersect) inside = !inside;
   }
-  temp.remove();
-  return pts;
+  return inside;
 }
 
-function getFilledPoints(pathD, gridSize) {
-  var svgNS = "http://www.w3.org/2000/svg";
-  var svgTest = document.createElementNS(svgNS, "svg");
-  svgTest.style.position = "absolute";
-  svgTest.style.left = "-9999px";
-  svgTest.setAttribute("viewBox", "0 0 100 100");
-  var pathEl = document.createElementNS(svgNS, "path");
-  pathEl.setAttribute("d", pathD);
-  svgTest.appendChild(pathEl);
-  document.body.appendChild(svgTest);
+function getFilledPointsFromPolygon(poly, gridSize) {
   var pts = [];
   for (var x = 0; x <= 100; x += gridSize) {
     for (var y = 0; y <= 100; y += gridSize) {
-      var svgPt = svgTest.createSVGPoint();
-      svgPt.x = x; svgPt.y = y;
-      if (typeof pathEl.isPointInFill === "function") {
-        try { if (pathEl.isPointInFill(svgPt)) pts.push({ x: x, y: y }); } catch (e) {}
-      }
+      if (isPointInPolygon(x, y, poly)) pts.push({ x: x, y: y });
     }
   }
-  svgTest.remove();
   return pts;
 }
 
-function computeDelay(anim, p) {
-  var dx = p.x - 50, dy = p.y - 50;
-  var dist = Math.sqrt(dx * dx + dy * dy);
-  var angle = Math.atan2(dy, dx);
-  if (anim === "heart") {
-    var g = (Math.floor(dist / 8)) % 2;
-    return g === 0 ? 0 : 0.25;
+function addPointsAlongLine(x1, y1, x2, y2, minPoints, step) {
+  var dx = x2 - x1, dy = y2 - y1;
+  var len = Math.sqrt(dx * dx + dy * dy);
+  var byStep = Math.max(1, Math.floor(len / step));
+  var n = Math.max(minPoints - 1, byStep);
+  var pts = [];
+  for (var i = 0; i <= n; i++) {
+    var t = i / n;
+    pts.push({ x: x1 + dx * t, y: y1 + dy * t });
   }
-  if (anim === "down") return p.y / 100;
-  if (anim === "up") return 1 - p.y / 100;
-  if (anim === "radial") return dist / 70;
-  if (anim === "clock") return ((angle + Math.PI) / (2 * Math.PI));
-  if (anim === "rays") return (angle + Math.PI) / (2 * Math.PI);
-  return 0;
+  return pts;
 }
 
-var ANIM_DURATION = {
-  heart: 1.4, down: 1.8, up: 1.8, radial: 1.8, clock: 2.5, rays: 1.8, bulb: 2.5, book: 2.2, spin: 2.4
+function dedupe(pts, minDist) {
+  var out = [];
+  for (var i = 0; i < pts.length; i++) {
+    var p = pts[i];
+    var close = false;
+    for (var j = 0; j < out.length; j++) {
+      var dx = p.x - out[j].x;
+      var dy = p.y - out[j].y;
+      if (dx * dx + dy * dy < minDist * minDist) { close = true; break; }
+    }
+    if (!close) out.push(p);
+  }
+  return out;
+}
+
+function limit(pts, max) {
+  if (pts.length <= max) return pts;
+  var step = Math.ceil(pts.length / max);
+  var out = [];
+  for (var i = 0; i < pts.length; i += step) out.push(pts[i]);
+  return out;
+}
+
+function processPoly(poly, contourStep, fillGrid, dedupeDist, maxPts) {
+  var contour = [];
+  for (var i = 0; i < poly.length; i++) {
+    var a = poly[i];
+    var b = poly[(i + 1) % poly.length];
+    contour = contour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, contourStep));
+  }
+  var fill = getFilledPointsFromPolygon(poly, fillGrid);
+  return limit(dedupe(contour.concat(fill), dedupeDist), maxPts);
+}
+
+/* ==== ЦВЕТА ==== */
+var COLORS = {
+  heart: "#ff0000",
+  lightning: "#ffff00",
+  diamond: "#0000ff",
+  snowflake: "#00bfff",
+  text: "#9400d3",
+  cupcake: "#ff69b4",
+  tangerine: "#ffa500",
+  tea: "#00ff00",
+  tulip: "#e6e6fa",
+  snowman: "#ffffff",
+  branch: "#808000",
+  crown: "#ffd700",
+  tree: "#228b22"
 };
 
-function buildPixelArt(templateName, memberColor) {
-  var svgEl = document.getElementById("pixel-art-svg");
-  svgEl.innerHTML = "";
-  svgEl.classList.remove("active");
-  var shape = SHAPES[templateName];
-  if (!shape) return;
+// Какой цвет → какая фигура
+var colorToShape = {
+  "#ff0000": "heart",
+  "#ffff00": "lightning",
+  "#0000ff": "diamond",
+  "#00bfff": "snowflake",
+  "#9400d3": "text",
+  "#ff69b4": "cupcake",
+  "#ffa500": "tangerine",
+  "#00ff00": "tea",
+  "#e6e6fa": "tulip",
+  "#ffffff": "snowman",
+  "#808000": "branch",
+  "#ffd700": "crown",
+  "#228b22": "tree"
+};
+
+// ==== ФУНКЦИЯ: нарисовать фигуру ====
+// Принимает имя фигуры, основной цвет (memberColor), svgEl
+function drawShape(shapeName, memberColor, svgEl) {
   var svgNS = "http://www.w3.org/2000/svg";
-
-  if (shape.isText) {
-    buildTextArt(memberColor, svgNS, svgEl);
-    return;
-  }
-
   var group = document.createElementNS(svgNS, "g");
   svgEl.appendChild(group);
 
-  // Особые эффекты
-  if (shape.special === "bulb") {
-    buildBulbArt(shape, memberColor, svgNS, svgEl);
-    return;
-  }
-  if (shape.special === "clover") {
-    buildCloverArt(shape, memberColor, svgNS, svgEl);
-    return;
-  }
-  if (shape.special === "book") {
-    buildBookArt(shape, memberColor, svgNS, svgEl);
-    return;
+  function addCircle(p, color, delay) {
+    var c = document.createElementNS(svgNS, "circle");
+    c.setAttribute("cx", p.x);
+    c.setAttribute("cy", p.y);
+    c.setAttribute("r", 1.0);
+    c.setAttribute("fill", color);
+    c.style.filter = "drop-shadow(0 0 2px " + color + ")";
+    c.style.animation = "flow 2s infinite ease-in-out";
+    c.style.animationDelay = delay;
+    group.appendChild(c);
   }
 
-  var contour = getPointsAlongPath(shape.path, 1.5);
-  var fill = getFilledPoints(shape.path, 3.5);
-  var allPts = contour.concat(fill);
-
-  var filtered = [];
-  for (var i = 0; i < allPts.length; i++) {
-    var p = allPts[i];
-    var tooClose = false;
-    for (var j = 0; j < filtered.length; j++) {
-      var dx = p.x - filtered[j].x;
-      var dy = p.y - filtered[j].y;
-      if (dx * dx + dy * dy < 2.0 * 2.0) { tooClose = true; break; }
-    }
-    if (!tooClose) filtered.push(p);
-  }
-
-  if (filtered.length > 340) {
-    var step = Math.ceil(filtered.length / 340);
-    var reduced = [];
-    for (var k = 0; k < filtered.length; k += step) reduced.push(filtered[k]);
-    filtered = reduced;
-  }
-
-  var anim = shape.anim || "radial";
-  var dur = ANIM_DURATION[anim] || 1.8;
-
-  filtered.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", memberColor);
-    circle.style.filter = "drop-shadow(0 0 2px " + memberColor + ")";
-    var phase = computeDelay(anim, p);
-    circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
-    circle.style.animationDelay = (-phase * dur) + "s";
-    group.appendChild(circle);
-  });
-
-  if (shape.extraColor && shape.extraPath) {
-    var extraContour = getPointsAlongPath(shape.extraPath, 1.5);
-    extraContour.forEach(function(p) {
-      var circle = document.createElementNS(svgNS, "circle");
-      circle.setAttribute("cx", p.x);
-      circle.setAttribute("cy", p.y);
-      circle.setAttribute("r", 1.0);
-      circle.setAttribute("fill", shape.extraColor);
-      circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor + ")";
-      circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
-      group.appendChild(circle);
+  // --- 1. СЕРДЦЕ ---
+  if (shapeName === "heart") {
+    var pts = processPoly([
+      { x: 50, y: 88 }, { x: 20, y: 65 }, { x: 5, y: 45 }, { x: 5, y: 28 },
+      { x: 5, y: 12 }, { x: 18, y: 4 }, { x: 30, y: 4 }, { x: 40, y: 4 },
+      { x: 47, y: 10 }, { x: 50, y: 18 }, { x: 53, y: 10 }, { x: 60, y: 4 },
+      { x: 70, y: 4 }, { x: 82, y: 4 }, { x: 95, y: 12 }, { x: 95, y: 28 },
+      { x: 95, y: 45 }, { x: 80, y: 65 }
+    ], 1.8, 3.0, 1.6, 200);
+    pts.forEach(function(p) {
+      var d = Math.sqrt((p.x - 50) * (p.x - 50) + (p.y - 45) * (p.y - 45));
+      var phase = d / 45;
+      addCircle(p, memberColor, (-phase * 2.0) + "s");
     });
+    return;
   }
-  if (shape.extraColor2 && shape.extraPath2) {
-    var extraContour2 = getPointsAlongPath(shape.extraPath2, 1.5);
-    extraContour2.forEach(function(p) {
-      var circle = document.createElementNS(svgNS, "circle");
-      circle.setAttribute("cx", p.x);
-      circle.setAttribute("cy", p.y);
-      circle.setAttribute("r", 1.0);
-      circle.setAttribute("fill", shape.extraColor2);
-      circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor2 + ")";
-      circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
-      group.appendChild(circle);
+
+  // --- 2. МОЛНИЯ ---
+  if (shapeName === "lightning") {
+    var boltPoly = [
+      { x: 58, y: 4 }, { x: 30, y: 52 }, { x: 48, y: 52 },
+      { x: 42, y: 96 }, { x: 72, y: 44 }, { x: 54, y: 44 }
+    ];
+    var contour = [];
+    for (var i = 0; i < boltPoly.length; i++) {
+      var a = boltPoly[i], b = boltPoly[(i + 1) % boltPoly.length];
+      contour = contour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 3.8));
+    }
+    contour = dedupe(contour, 2.5);
+    var fill = getFilledPointsFromPolygon(boltPoly, 3.2);
+    fill = fill.filter(function(p) {
+      for (var i = 0; i < contour.length; i++) {
+        if (Math.pow(p.x - contour[i].x, 2) + Math.pow(p.y - contour[i].y, 2) < 2.2 * 2.2) return false;
+      }
+      return true;
     });
-  }
-
-  svgEl.classList.add("active");
-}
-
-/* --- ЛАМПОЧКА: зажигание изнутри + лучи --- */
-function buildBulbArt(shape, memberColor, svgNS, svgEl) {
-  var group = document.createElementNS(svgNS, "g");
-  svgEl.appendChild(group);
-
-  // Стекло — точки, которые «зажигаются» изнутри наружу
-  var contour = getPointsAlongPath(shape.path, 1.5);
-  var fill = getFilledPoints(shape.path, 3.5);
-  var allPts = contour.concat(fill);
-
-  var filtered = [];
-  for (var i = 0; i < allPts.length; i++) {
-    var p = allPts[i];
-    var tooClose = false;
-    for (var j = 0; j < filtered.length; j++) {
-      var dx = p.x - filtered[j].x;
-      var dy = p.y - filtered[j].y;
-      if (dx * dx + dy * dy < 2.2 * 2.2) { tooClose = true; break; }
-    }
-    if (!tooClose) filtered.push(p);
-  }
-
-  // Центр для расчёта «зажигания изнутри»
-  var cx = 50, cy = 40;
-  filtered.forEach(function(p) {
-    var d = Math.sqrt((p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy));
-    var phase = Math.min(1, d / 30);
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", memberColor);
-    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
-    circle.style.animation = "bulbGlow 2.5s infinite ease-in-out";
-    circle.style.animationDelay = (-phase * 2.5) + "s";
-    group.appendChild(circle);
-  });
-
-  // Цоколь (серый)
-  var basePts = getPointsAlongPath(shape.extraPath, 1.5);
-  basePts.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", "#9e9e9e");
-    circle.style.filter = "drop-shadow(0 0 2px #9e9e9e)";
-    group.appendChild(circle);
-  });
-
-  // Лучи света (появляются после зажигания)
-  var rayGroup = document.createElementNS(svgNS, "g");
-  svgEl.appendChild(rayGroup);
-  for (var i = 0; i < 8; i++) {
-    var angle = (i / 8) * Math.PI * 2;
-    for (var t = 1; t <= 3; t++) {
-      var r = 28 + t * 4;
-      var rx = cx + Math.cos(angle) * r;
-      var ry = cy + Math.sin(angle) * r;
-      if (rx < 2 || rx > 98 || ry < 2 || ry > 98) continue;
-      var c = document.createElementNS(svgNS, "circle");
-      c.setAttribute("cx", rx);
-      c.setAttribute("cy", ry);
-      c.setAttribute("r", 0.8);
-      c.setAttribute("fill", memberColor);
-      c.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
-      c.style.animation = "bulbRay 2.5s infinite ease-in-out";
-      c.style.animationDelay = (i / 8 * 2.5) + "s";
-      rayGroup.appendChild(c);
-    }
-  }
-
-  svgEl.classList.add("active");
-}
-
-/* --- КЛЕВЕР: вращается вокруг вертикальной оси (scaleX) --- */
-function buildCloverArt(shape, memberColor, svgNS, svgEl) {
-  var group = document.createElementNS(svgNS, "g");
-  // Точка вращения — центр клевера
-  group.style.transformOrigin = "50px 55px";
-  group.style.animation = "spinY 2.8s infinite ease-in-out";
-  svgEl.appendChild(group);
-
-  var contour = getPointsAlongPath(shape.path, 1.5);
-  var fill = getFilledPoints(shape.path, 3.5);
-  var allPts = contour.concat(fill);
-
-  var filtered = [];
-  for (var i = 0; i < allPts.length; i++) {
-    var p = allPts[i];
-    var tooClose = false;
-    for (var j = 0; j < filtered.length; j++) {
-      var dx = p.x - filtered[j].x;
-      var dy = p.y - filtered[j].y;
-      if (dx * dx + dy * dy < 2.0 * 2.0) { tooClose = true; break; }
-    }
-    if (!tooClose) filtered.push(p);
-  }
-
-  filtered.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", memberColor);
-    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
-    circle.style.animation = "pxBlink 1.8s infinite ease-in-out";
-    circle.style.animationDelay = "0s";
-    group.appendChild(circle);
-  });
-
-  // Стебель
-  var stem = getPointsAlongPath(shape.extraPath, 1.5);
-  stem.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", "#228b22");
-    circle.style.filter = "drop-shadow(0 0 2px #228b22)";
-    group.appendChild(circle);
-  });
-
-  svgEl.classList.add("active");
-}
-
-/* --- КНИГА: вид сбоку, толстая обложка, листы, перелистывание --- */
-function buildBookArt(shape, memberColor, svgNS, svgEl) {
-  var group = document.createElementNS(svgNS, "g");
-  svgEl.appendChild(group);
-
-  // Обложка: верхняя и нижняя толстые линии
-  var coverTop = getPointsAlongPath("M 10 40 L 90 40", 1.3);
-  coverTop.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.3);
-    circle.setAttribute("fill", memberColor);
-    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
-    group.appendChild(circle);
-  });
-
-  var coverBottom = getPointsAlongPath("M 10 96 L 90 96", 1.3);
-  coverBottom.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.3);
-    circle.setAttribute("fill", memberColor);
-    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
-    group.appendChild(circle);
-  });
-
-  // Корешок (слева)
-  var spine = getPointsAlongPath("M 10 40 L 10 96", 1.3);
-  spine.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.3);
-    circle.setAttribute("fill", memberColor);
-    group.appendChild(circle);
-  });
-
-  // Листы: волны (несколько параллельных дуг)
-  for (var w = 0; w < 5; w++) {
-    var baseY = 50 + w * 9;
-    var wavePath = "M 16 " + baseY + " Q 30 " + (baseY - 4) + " 50 " + baseY + " Q 70 " + (baseY + 4) + " 84 " + baseY;
-    var wavePts = getPointsAlongPath(wavePath, 2.0);
-    wavePts.forEach(function(p) {
-      var circle = document.createElementNS(svgNS, "circle");
-      circle.setAttribute("cx", p.x);
-      circle.setAttribute("cy", p.y);
-      circle.setAttribute("r", 0.7);
-      circle.setAttribute("fill", memberColor);
-      circle.setAttribute("opacity", "0.7");
-      circle.style.animation = "pxBlink 2s infinite ease-in-out";
-      circle.style.animationDelay = (-w * 0.15) + "s";
-      group.appendChild(circle);
+    var allP = contour.concat(fill);
+    var minX = 100, maxX = 0, minY = 100, maxY = 0;
+    allP.forEach(function(p) {
+      if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
     });
+    var spanX = (maxX - minX) || 1, spanY = (maxY - minY) || 1;
+    allP.forEach(function(p) {
+      var phase = (((p.x - minX) / spanX) + ((p.y - minY) / spanY)) / 2;
+      addCircle(p, memberColor, (-phase * 2.0) + "s");
+    });
+    return;
   }
 
-  // Перелистывающаяся страница (одна, бегущая слева направо)
-  var flipGroup = document.createElementNS(svgNS, "g");
-  svgEl.appendChild(flipGroup);
-  var pagePts = [];
-  for (var yy = 50; yy <= 82; yy += 4) {
-    pagePts.push({ x: 50, y: yy });
+  // --- 3. БРИЛЛИАНТ ---
+  if (shapeName === "diamond") {
+    var pts = processPoly([
+      { x: 50, y: 6 }, { x: 82, y: 36 }, { x: 50, y: 94 }, { x: 18, y: 36 }
+    ], 1.8, 3.0, 1.6, 180);
+    // Белые грани (доп. линии)
+    var facetPts = addPointsAlongLine(18, 36, 82, 36, 2, 2.2);
+    facetPts = facetPts.concat(addPointsAlongLine(50, 6, 50, 94, 2, 2.2));
+    pts.forEach(function(p) {
+      var d = Math.sqrt((p.x - 50) * (p.x - 50) + (p.y - 50) * (p.y - 50));
+      addCircle(p, memberColor, (-(d / 50) * 2.0) + "s");
+    });
+    facetPts.forEach(function(p) {
+      addCircle(p, "#ffffff", "0s");
+    });
+    return;
   }
-  var flipCircle = document.createElementNS(svgNS, "circle");
-  flipCircle.setAttribute("cy", 66);
-  flipCircle.setAttribute("r", 1.2);
-  flipCircle.setAttribute("fill", memberColor);
-  flipCircle.style.filter = "drop-shadow(0 0 4px " + memberColor + ")";
-  flipGroup.appendChild(flipCircle);
-  // Анимация перелистывания через CSS-ключи (используем JS-анимацию через requestAnimationFrame)
-  var flipAnim = document.createElementNS(svgNS, "animate");
-  flipAnim.setAttribute("attributeName", "cx");
-  flipAnim.setAttribute("from", "16");
-  flipAnim.setAttribute("to", "84");
-  flipAnim.setAttribute("dur", "1.5s");
-  flipAnim.setAttribute("repeatCount", "indefinite");
-  flipCircle.appendChild(flipAnim);
 
-  svgEl.classList.add("active");
-}
+  // --- 4. СНЕЖИНКА ---
+  if (shapeName === "snowflake") {
+    var cx = 50, cy = 50;
+    var allPts = [];
+    // 6 лучей
+    for (var i = 0; i < 6; i++) {
+      var ang = (i / 6) * Math.PI * 2 - Math.PI / 2;
+      var x1 = cx + Math.cos(ang) * 4, y1 = cy + Math.sin(ang) * 4;
+      var x2 = cx + Math.cos(ang) * 40, y2 = cy + Math.sin(ang) * 40;
+      allPts = allPts.concat(addPointsAlongLine(x1, y1, x2, y2, 2, 2.0));
+      // 2 веточки на каждом луче
+      var branchPositions = [{ t: 0.45, len: 8 }, { t: 0.72, len: 6 }];
+      branchPositions.forEach(function(bp) {
+        var bx = cx + Math.cos(ang) * 40 * bp.t;
+        var by = cy + Math.sin(ang) * 40 * bp.t;
+        var aL = ang - Math.PI / 6;
+        var aR = ang + Math.PI / 6;
+        allPts = allPts.concat(addPointsAlongLine(bx, by, bx + Math.cos(aL) * bp.len, by + Math.sin(aL) * bp.len, 2, 2.5));
+        allPts = allPts.concat(addPointsAlongLine(bx, by, bx + Math.cos(aR) * bp.len, by + Math.sin(aR) * bp.len, 2, 2.5));
+      });
+    }
+    // Центральный ромб
+    var crystal = [{ x: cx, y: cy - 5 }, { x: cx + 5, y: cy }, { x: cx, y: cy + 5 }, { x: cx - 5, y: cy }];
+    for (var k = 0; k < crystal.length; k++) {
+      var a = crystal[k], b = crystal[(k + 1) % crystal.length];
+      allPts = allPts.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 2.0));
+    }
+    allPts = dedupe(allPts, 1.5);
+    allPts.forEach(function(p) {
+      var ang = Math.atan2(p.y - cy, p.x - cx);
+      var phase = (ang + Math.PI) / (2 * Math.PI);
+      addCircle(p, memberColor, (-phase * 2.0) + "s");
+    });
+    return;
+  }
 
-/* --- БЕГУЩАЯ СТРОКА --- */
-function buildTextArt(memberColor, svgNS, svgEl) {
-  var text = "С НОВЫМ ГОДОМ!";
-  var group = document.createElementNS(svgNS, "g");
-  svgEl.appendChild(group);
-
-  var font = {
-    "С": ["01111","10000","10000","10000","10000","10000","01111"],
-    " ": ["00000","00000","00000","00000","00000","00000","00000"],
-    "Н": ["10001","10001","10001","11111","10001","10001","10001"],
-    "О": ["01110","10001","10001","10001","10001","10001","01110"],
-    "В": ["11110","10001","10001","11110","10001","10001","11110"],
-    "Ы": ["10001","10001","10001","10001","10001","10001","10001"], // исправлено: Ы = две вертикали
-    "М": ["10001","11011","10101","10001","10001","10001","10001"],
-    "Г": ["11111","10000","10000","10000","10000","10000","10000"],
-    "Д": ["00110","01010","01010","01010","01010","11111","10001"],
-    "!": ["00100","00100","00100","00100","00100","00000","00100"]
-  };
-
-  var pixelSize = 1.2;
-  var charSpacing = 6;
-  var lineWidth = text.length * charSpacing;
-  var startX = 50 - lineWidth / 2;
-  var startY = 30;
-
-  var allPixels = [];
-  for (var ci = 0; ci < text.length; ci++) {
-    var ch = text[ci];
-    var glyph = font[ch];
-    if (!glyph) continue;
-    for (var r = 0; r < glyph.length; r++) {
-      for (var c = 0; c < glyph[r].length; c++) {
-        if (glyph[r][c] === '1') {
-          allPixels.push({
-            x: startX + ci * charSpacing + c * pixelSize,
-            y: startY + r * pixelSize
-          });
+  // --- 5. ТЕКСТ «С НОВЫМ ГОДОМ!» ---
+  if (shapeName === "text") {
+    var text = "С НОВЫМ ГОДОМ!";
+    var font = {
+      "С": ["01111","10000","10000","10000","10000","10000","01111"],
+      " ": ["00000","00000","00000","00000","00000","00000","00000"],
+      "Н": ["10001","10001","10001","11111","10001","10001","10001"],
+      "О": ["01110","10001","10001","10001","10001","10001","01110"],
+      "В": ["11110","10001","10001","11110","10001","10001","11110"],
+      "Ы": ["10001","10001","10001","10001","10001","10001","10001"],
+      "М": ["10001","11011","10101","10001","10001","10001","10001"],
+      "Г": ["11111","10000","10000","10000","10000","10000","10000"],
+      "Д": ["00110","01010","01010","01010","01010","11111","10001"],
+      "!": ["00100","00100","00100","00100","00100","00000","00100"]
+    };
+    var pixelSize = 1.4, charSpacing = 8, lineY = 40;
+    var totalWidth = 0;
+    for (var ci = 0; ci < text.length; ci++) {
+      var ch = text[ci];
+      if (ch === "Ы") totalWidth += 5 + 2;
+      else totalWidth += 5;
+      if (ci < text.length - 1) totalWidth += 1;
+    }
+    var startX = (100 - totalWidth * pixelSize) / 2;
+    var cursorX = startX;
+    var allPixels = [];
+    for (var ci = 0; ci < text.length; ci++) {
+      var ch = text[ci];
+      var glyph = font[ch];
+      if (!glyph) { cursorX += 5 * pixelSize + pixelSize; continue; }
+      if (ch === "Ы") {
+        var leftPart = ["1000","1000","1000","1110","1001","1001","1110"];
+        for (var r = 0; r < 7; r++) {
+          for (var c = 0; c < leftPart[r].length; c++) {
+            if (leftPart[r][c] === "1") allPixels.push({ x: cursorX + c * pixelSize, y: lineY + r * pixelSize, phase: cursorX / 100 });
+          }
         }
+        var rightCol = cursorX + (leftPart[0].length + 1) * pixelSize;
+        for (var r2 = 0; r2 < 7; r2++) allPixels.push({ x: rightCol, y: lineY + r2 * pixelSize, phase: cursorX / 100 });
+        cursorX += (leftPart[0].length + 1 + 1) * pixelSize + pixelSize;
+      } else {
+        for (var r3 = 0; r3 < glyph.length; r3++) {
+          for (var c3 = 0; c3 < glyph[r3].length; c3++) {
+            if (glyph[r3][c3] === "1") allPixels.push({ x: cursorX + c3 * pixelSize, y: lineY + r3 * pixelSize, phase: cursorX / 100 });
+          }
+        }
+        cursorX += 5 * pixelSize + pixelSize;
       }
     }
+    if (allPixels.length > 300) {
+      var step = Math.ceil(allPixels.length / 300);
+      var reduced = [];
+      for (var i = 0; i < allPixels.length; i += step) reduced.push(allPixels[i]);
+      allPixels = reduced;
+    }
+    allPixels.forEach(function(p) {
+      addCircle(p, memberColor, (-p.phase * 1.6) + "s");
+    });
+    return;
   }
 
-  var step = Math.max(1, Math.ceil(allPixels.length / 260));
-  var chosen = [];
-  for (var i = 0; i < allPixels.length; i += step) chosen.push(allPixels[i]);
+  // --- 6. КАПКЕЙК ---
+  if (shapeName === "cupcake") {
+    // Чашечка (розовая — memberColor)
+    var cupPoly = [{ x: 36, y: 62 }, { x: 64, y: 62 }, { x: 60, y: 84 }, { x: 40, y: 84 }];
+    var cupContour = [];
+    for (var i = 0; i < cupPoly.length; i++) {
+      var a = cupPoly[i], b = cupPoly[(i + 1) % cupPoly.length];
+      cupContour = cupContour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 2.2));
+    }
+    var cupFill = getFilledPointsFromPolygon(cupPoly, 3.5);
+    var cupPts = limit(dedupe(cupContour.concat(cupFill), 1.8), 160);
+    // Шапка (белая)
+    var topPoly = [], topPts = [];
+    for (var t = 0; t <= 180; t += 5) {
+      var ang = (t / 180) * Math.PI;
+      var px = 50 - Math.cos(ang) * 14, py = 62 - Math.sin(ang) * 16;
+      topPoly.push({ x: px, y: py }); topPts.push({ x: px, y: py });
+    }
+    var topFill = getFilledPointsFromPolygon(topPoly, 3.2);
+    var whitePts = limit(dedupe(topPts.concat(topFill), 1.8), 150);
+    // Вишенка (красная)
+    var cherryPoly = [];
+    for (var a2 = 0; a2 < 360; a2 += 30) {
+      var rad = (a2 / 180) * Math.PI;
+      cherryPoly.push({ x: 50 + Math.cos(rad) * 4, y: 46 + Math.sin(rad) * 4 });
+    }
+    var cherryFill = getFilledPointsFromPolygon(cherryPoly, 2.5);
+    var redPts = limit(dedupe(cherryFill, 1.5), 30);
+    // Хвостик (зелёный)
+    var stem = addPointsAlongLine(50, 42, 54, 36, 2, 1.5);
+    // Рисуем
+    cupPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 60) / 30) * 2.0) + "s"); });
+    whitePts.forEach(function(p) { addCircle(p, "#ffffff", (-((62 - p.y) / 16) * 2.0) + "s"); });
+    redPts.forEach(function(p) { addCircle(p, "#ff0000", "0s"); });
+    stem.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
+    return;
+  }
 
-  chosen.forEach(function(p) {
-    var circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", p.x);
-    circle.setAttribute("cy", p.y);
-    circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", memberColor);
-    circle.style.filter = "drop-shadow(0 0 2px " + memberColor + ")";
-    var phase = (p.x / 100);
-    circle.style.animation = "pxBlink 1.5s infinite ease-in-out";
-    circle.style.animationDelay = (-phase * 1.5) + "s";
-    group.appendChild(circle);
-  });
+  // --- 7. МАНДАРИН ---
+  if (shapeName === "tangerine") {
+    var cx = 50, cy = 58, R = 26;
+    var poly = [];
+    for (var a = 0; a < 360; a += 5) {
+      var rad = (a / 180) * Math.PI;
+      poly.push({ x: cx + Math.cos(rad) * R, y: cy + Math.sin(rad) * R });
+    }
+    var fill = getFilledPointsFromPolygon(poly, 3.2);
+    var mandarinPts = limit(dedupe(poly.concat(fill), 1.8), 200);
+    var stemPts = addPointsAlongLine(50, 32, 50, 22, 2, 1.2);
+    function makeLeaf(x1, y1, x2, y2, bulge) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      var dx = x2 - x1, dy = y2 - y1;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      var px = -dy / len * bulge, py = dx / len * bulge;
+      var pp = [];
+      for (var t = 0; t <= 1; t += 0.05) {
+        var mt = 1 - t;
+        pp.push({ x: mt*mt*x1 + 2*mt*t*(mx+px) + t*t*x2, y: mt*mt*y1 + 2*mt*t*(my+py) + t*t*y2 });
+      }
+      for (var t2 = 0; t2 <= 1; t2 += 0.05) {
+        var mt2 = 1 - t2;
+        pp.push({ x: mt2*mt2*x2 + 2*mt2*t2*(mx-px) + t2*t2*x1, y: mt2*mt2*y2 + 2*mt2*t2*(my-py) + t2*t2*y1 });
+      }
+      return pp;
+    }
+    var leafBigPoly = makeLeaf(50, 22, 70, 10, 5);
+    var leafBigPts = limit(dedupe(leafBigPoly.concat(getFilledPointsFromPolygon(leafBigPoly, 2.5)), 1.5), 50);
+    var leafSmallPoly = makeLeaf(50, 22, 38, 8, 3.5);
+    var leafSmallPts = limit(dedupe(leafSmallPoly.concat(getFilledPointsFromPolygon(leafSmallPoly, 2.5)), 1.5), 35);
+    mandarinPts.forEach(function(p) {
+      var d = Math.sqrt((p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy));
+      addCircle(p, memberColor, (-(d / 30) * 2.0) + "s");
+    });
+    stemPts.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
+    leafBigPts.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
+    leafSmallPts.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
+    return;
+  }
 
-  svgEl.classList.add("active");
+  // --- 8. КРУЖКА ЧАЯ ---
+  if (shapeName === "tea") {
+    var cupPoly = [{ x: 30, y: 50 }, { x: 70, y: 50 }, { x: 67, y: 82 }, { x: 33, y: 82 }];
+    var cupContour = [];
+    for (var i = 0; i < cupPoly.length; i++) {
+      var a = cupPoly[i], b = cupPoly[(i + 1) % cupPoly.length];
+      cupContour = cupContour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 2.2));
+    }
+    var cupFill = getFilledPointsFromPolygon(cupPoly, 3.2);
+    var cupPts = limit(dedupe(cupContour.concat(cupFill), 1.8), 180);
+    var handlePoly = [];
+    for (var t = 0; t <= 180; t += 8) {
+      var ang = (t / 180) * Math.PI;
+      handlePoly.push({ x: 70 + Math.sin(ang) * 10, y: 66 - Math.cos(ang) * 10 });
+    }
+    var handlePts = limit(dedupe(handlePoly, 1.8), 40);
+    function makeSteam(x0, y0, amp, len) {
+      var pts = [], steps = Math.max(6, Math.floor(len / 2));
+      for (var i = 0; i <= steps; i++) {
+        var t = i / steps;
+        pts.push({ x: x0 + Math.sin(t * Math.PI * 3) * amp, y: y0 - t * len });
+      }
+      return pts;
+    }
+    var steam1 = makeSteam(42, 46, 3, 18);
+    var steam2 = makeSteam(50, 46, 3, 20);
+    var steam3 = makeSteam(58, 46, 3, 18);
+    cupPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 50) / 35) * 2.0) + "s"); });
+    handlePts.forEach(function(p) { addCircle(p, memberColor, "0s"); });
+    steam1.concat(steam2, steam3).forEach(function(p) {
+      addCircle(p, "#ffffff", (-((46 - p.y) / 20) * 2.0) + "s");
+    });
+    return;
+  }
+
+  // --- 9. ТЮЛЬПАН ---
+  if (shapeName === "tulip") {
+    var centerPetal = [
+      { x: 50, y: 16 }, { x: 54, y: 19 }, { x: 57, y: 30 }, { x: 58, y: 44 },
+      { x: 58, y: 58 }, { x: 56, y: 66 }, { x: 52, y: 71 }, { x: 48, y: 71 },
+      { x: 44, y: 66 }, { x: 42, y: 58 }, { x: 42, y: 44 }, { x: 43, y: 30 }, { x: 46, y: 19 }
+    ];
+    var leftPetal = [
+      { x: 36, y: 22 }, { x: 33, y: 27 }, { x: 30, y: 40 }, { x: 30, y: 54 },
+      { x: 34, y: 64 }, { x: 42, y: 71 }, { x: 46, y: 71 }, { x: 44, y: 62 },
+      { x: 43, y: 48 }, { x: 42, y: 34 }, { x: 40, y: 22 }
+    ];
+    var rightPetal = [
+      { x: 64, y: 22 }, { x: 67, y: 27 }, { x: 70, y: 40 }, { x: 70, y: 54 },
+      { x: 66, y: 64 }, { x: 58, y: 71 }, { x: 54, y: 71 }, { x: 56, y: 62 },
+      { x: 57, y: 48 }, { x: 58, y: 34 }, { x: 60, y: 22 }
+    ];
+    var centerPts = processPoly(centerPetal, 2.0, 3.2, 1.8, 90);
+    var leftPts   = processPoly(leftPetal, 2.0, 3.2, 1.8, 80);
+    var rightPts  = processPoly(rightPetal, 2.0, 3.2, 1.8, 80);
+    // Цветоложе
+    var calyxPoly = [{ x: 44, y: 70 }, { x: 56, y: 70 }, { x: 52, y: 78 }, { x: 48, y: 78 }];
+    var calyxContour = [];
+    for (var i = 0; i < calyxPoly.length; i++) {
+      var a = calyxPoly[i], b = calyxPoly[(i + 1) % calyxPoly.length];
+      calyxContour = calyxContour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 1.8));
+    }
+    var calyxPts = limit(dedupe(calyxContour.concat(getFilledPointsFromPolygon(calyxPoly, 2.5)), 1.5), 30);
+    var stemPts = addPointsAlongLine(50, 78, 50, 96, 2, 1.8);
+    function makeLeaf(x1, y1, x2, y2, bulge) {
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      var dx = x2 - x1, dy = y2 - y1;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      var px = -dy / len * bulge, py = dx / len * bulge;
+      var pp = [];
+      for (var t = 0; t <= 1; t += 0.05) {
+        var mt = 1 - t;
+        pp.push({ x: mt*mt*x1 + 2*mt*t*(mx+px) + t*t*x2, y: mt*mt*y1 + 2*mt*t*(my+py) + t*t*y2 });
+      }
+      for (var t2 = 0; t2 <= 1; t2 += 0.05) {
+        var mt2 = 1 - t2;
+        pp.push({ x: mt2*mt2*x2 + 2*mt2*t2*(mx-px) + t2*t2*x1, y: mt2*mt2*y2 + 2*mt2*t2*(my-py) + t2*t2*y1 });
+      }
+      return pp;
+    }
+    var GREEN = "#2F5D3A";
+    var leafLeftPoly = makeLeaf(48, 92, 36, 46, 6);
+    var leafLeftPts = limit(dedupe(leafLeftPoly.concat(getFilledPointsFromPolygon(leafLeftPoly, 2.5)), 1.5), 55);
+    var leafRightPoly = makeLeaf(52, 88, 64, 44, 6);
+    var leafRightPts = limit(dedupe(leafRightPoly.concat(getFilledPointsFromPolygon(leafRightPoly, 2.5)), 1.5), 55);
+    leftPts.forEach(function(p) { addCircle(p, memberColor, (-((50 - p.x) / 30) * 2.0) + "s"); });
+    rightPts.forEach(function(p) { addCircle(p, memberColor, (-((p.x - 50) / 30) * 2.0) + "s"); });
+    centerPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 16) / 55) * 2.0) + "s"); });
+    calyxPts.forEach(function(p) { addCircle(p, GREEN, "0s"); });
+    stemPts.forEach(function(p) { addCircle(p, GREEN, (-((p.y - 78) / 20) * 2.0) + "s"); });
+    leafLeftPts.forEach(function(p) { addCircle(p, GREEN, "0s"); });
+    leafRightPts.forEach(function(p) { addCircle(p, GREEN, "0s"); });
+    return;
+  }
+
+  // --- 10. СНЕГОВИК ---
+  if (shapeName === "snowman") {
+    function makeCircle(cx, cy, R, gridSize, dedupeDist, maxPts) {
+      var poly = [];
+      for (var a = 0; a < 360; a += 5) {
+        var rad = (a / 180) * Math.PI;
+        poly.push({ x: cx + Math.cos(rad) * R, y: cy + Math.sin(rad) * R });
+      }
+      var fill = getFilledPointsFromPolygon(poly, gridSize);
+      return limit(dedupe(poly.concat(fill), dedupeDist), maxPts);
+    }
+    function makeTriangle(p1, p2, p3, gridSize, dedupeDist, maxPts) {
+      var poly = [p1, p2, p3];
+      var contour = [];
+      for (var i = 0; i < 3; i++) {
+        var a = poly[i], b = poly[(i + 1) % 3];
+        contour = contour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 1.5));
+      }
+      return limit(dedupe(contour.concat(getFilledPointsFromPolygon(poly, gridSize)), dedupeDist), maxPts);
+    }
+    var bottomPts = makeCircle(50, 80, 18, 3.2, 1.8, 120);
+    var middlePts = makeCircle(50, 56, 13, 3.0, 1.8, 80);
+    var headPts = makeCircle(50, 36, 9, 2.8, 1.6, 45);
+    var carrotPts = makeTriangle({ x: 52, y: 33 }, { x: 54, y: 39 }, { x: 68, y: 35 }, 2.5, 1.5, 20);
+    var eyePts = [{ x: 46, y: 34 }, { x: 54, y: 34 }];
+    var buttonPts = [{ x: 50, y: 52 }, { x: 50, y: 58 }, { x: 50, y: 72 }];
+    headPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 27) / 18) * 2.0) + "s"); });
+    middlePts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 43) / 26) * 2.0) + "s"); });
+    bottomPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 62) / 36) * 2.0) + "s"); });
+    carrotPts.forEach(function(p) { addCircle(p, "#ff6600", "0s"); });
+    eyePts.forEach(function(p) { addCircle(p, "#000000", "0s"); });
+    buttonPts.forEach(function(p) { addCircle(p, "#000000", "0s"); });
+    return;
+  }
+
+  // --- 11. ВЕТВЬ С ПАРНЫМИ ЛИСТОЧКАМИ ---
+  if (shapeName === "branch") {
+    var P0 = { x: 15, y: 85 }, P1 = { x: 60, y: 70 }, P2 = { x: 85, y: 20 };
+    function bezierPoint(t) {
+      var mt = 1 - t;
+      return { x: mt*mt*P0.x + 2*mt*t*P1.x + t*t*P2.x, y: mt*mt*P0.y + 2*mt*t*P1.y + t*t*P2.y };
+    }
+    function makeLeafPolygon(cx, cy, angle, length, width) {
+      var poly = [];
+      for (var i = 0; i < 20; i++) {
+        var t = (i / 20) * Math.PI * 2;
+        var x = Math.cos(t) * length / 2;
+        var y = Math.sin(t) * width / 2;
+        var taper = 1 - Math.pow(Math.abs(Math.cos(t)), 2.5) * 0.85;
+        y *= taper;
+        var ca = Math.cos(angle), sa = Math.sin(angle);
+        poly.push({ x: cx + x * ca - y * sa, y: cy + x * sa + y * ca });
+      }
+      return poly;
+    }
+    var branchPts = [];
+    for (var i = 0; i <= 60; i++) branchPts.push(bezierPoint(i / 60));
+    var allLeafPts = [];
+    var nodeCount = 6;
+    for (var k = 0; k < nodeCount; k++) {
+      var t = (k + 0.5) / nodeCount;
+      var bp = bezierPoint(t);
+      var mt = 1 - t;
+      var dx = 2 * mt * (P1.x - P0.x) + 2 * t * (P2.x - P1.x);
+      var dy = 2 * mt * (P1.y - P0.y) + 2 * t * (P2.y - P1.y);
+      var tangentAngle = Math.atan2(dy, dx);
+      for (var side = -1; side <= 1; side += 2) {
+        var leafAngle = tangentAngle + side * Math.PI * 0.35;
+        var len = 12, wid = 4;
+        var cx = bp.x + Math.cos(leafAngle) * len / 2;
+        var cy = bp.y + Math.sin(leafAngle) * len / 2;
+        var poly = makeLeafPolygon(cx, cy, leafAngle, len, wid);
+        allLeafPts = allLeafPts.concat(processPoly(poly, 1.3, 2.2, 1.2, 25));
+      }
+    }
+    var endDx = 2 * (P2.x - P1.x);
+    var endDy = 2 * (P2.y - P1.y);
+    var endAngle = Math.atan2(endDy, endDx);
+    var endCx = P2.x + Math.cos(endAngle) * 12 / 2;
+    var endCy = P2.y + Math.sin(endAngle) * 12 / 2;
+    var endPoly = makeLeafPolygon(endCx, endCy, endAngle, 12, 4);
+    allLeafPts = allLeafPts.concat(processPoly(endPoly, 1.3, 2.2, 1.2, 25));
+    branchPts.forEach(function(p, idx) {
+      addCircle(p, memberColor, (-(idx / branchPts.length) * 2.0) + "s");
+    });
+    allLeafPts.forEach(function(p) {
+      var d = Math.sqrt((p.x - P0.x) * (p.x - P0.x) + (p.y - P0.y) * (p.y - P0.y));
+      addCircle(p, memberColor, (-(d / 85) * 2.0) + "s");
+    });
+    return;
+  }
+
+  // --- 12. КОРОНА ---
+  if (shapeName === "crown") {
+    var crownPoly = [
+      { x: 18, y: 80 }, { x: 18, y: 60 }, { x: 26, y: 36 }, { x: 34, y: 60 },
+      { x: 50, y: 24 }, { x: 66, y: 60 }, { x: 74, y: 36 }, { x: 82, y: 60 }, { x: 82, y: 80 }
+    ];
+    var crownBase = [{ x: 18, y: 72 }, { x: 82, y: 72 }, { x: 82, y: 82 }, { x: 18, y: 82 }];
+    var crownPts = processPoly(crownPoly, 1.6, 2.8, 1.5, 200);
+    var basePts = processPoly(crownBase, 1.6, 2.8, 1.5, 60);
+    crownPts = dedupe(crownPts.concat(basePts), 1.4);
+    function makeElongatedHexagon(cx, cy, rx, ry) {
+      return [
+        { x: cx, y: cy - ry }, { x: cx + rx, y: cy - ry * 0.4 }, { x: cx + rx, y: cy + ry * 0.4 },
+        { x: cx, y: cy + ry }, { x: cx - rx, y: cy + ry * 0.4 }, { x: cx - rx, y: cy - ry * 0.4 }
+      ];
+    }
+    var crystals = [
+      { x: 30, y: 64, rx: 4, ry: 7, color: "#ff0000" },
+      { x: 50, y: 64, rx: 5, ry: 8.5, color: "#0000ff" },
+      { x: 70, y: 64, rx: 4, ry: 7, color: "#00ff00" },
+      { x: 40, y: 52, rx: 3.2, ry: 5.5, color: "#ff69b4" },
+      { x: 60, y: 52, rx: 3.2, ry: 5.5, color: "#ff0000" }
+    ];
+    var crystalGroups = crystals.map(function(c) {
+      var hexPoly = makeElongatedHexagon(c.x, c.y, c.rx, c.ry);
+      return { pts: processPoly(hexPoly, 1.2, 2.0, 1.0, 30), color: c.color };
+    });
+    function makeRhombus(cx, cy, w, h) {
+      return [{ x: cx, y: cy - h }, { x: cx + w, y: cy }, { x: cx, y: cy + h }, { x: cx - w, y: cy }];
+    }
+    var rhombPositions = [
+      { x: 26, y: 34, w: 3.5, h: 5 }, { x: 50, y: 22, w: 4, h: 6 }, { x: 74, y: 34, w: 3.5, h: 5 }
+    ];
+    var rhombusGroups = rhombPositions.map(function(r) {
+      return { pts: processPoly(makeRhombus(r.x, r.y, r.w, r.h), 1.2, 2.0, 1.0, 20), color: "#ffffff" };
+    });
+    crownPts.forEach(function(p) {
+      var dx = p.x - 50;
+      addCircle(p, memberColor, (-((Math.abs(dx) / 40)) * 2.0) + "s");
+    });
+    crystalGroups.forEach(function(cg) { cg.pts.forEach(function(p) { addCircle(p, cg.color, "0s"); }); });
+    rhombusGroups.forEach(function(rg) { rg.pts.forEach(function(p) { addCircle(p, rg.color, "0s"); }); });
+    return;
+  }
+
+  // --- 13. ЁЛКА С ШАРАМИ ---
+  if (shapeName === "tree") {
+    var topTier = [{ x: 50, y: 14 }, { x: 40, y: 36 }, { x: 60, y: 36 }];
+    var midTier = [{ x: 50, y: 28 }, { x: 34, y: 56 }, { x: 66, y: 56 }];
+    var botTier = [{ x: 50, y: 46 }, { x: 22, y: 82 }, { x: 78, y: 82 }];
+    var topPts = processPoly(topTier, 1.6, 2.8, 1.5, 70);
+    var midPts = processPoly(midTier, 1.6, 2.8, 1.5, 90);
+    var botPts = processPoly(botTier, 1.6, 2.8, 1.5, 120);
+    var trunkPoly = [{ x: 46, y: 82 }, { x: 54, y: 82 }, { x: 54, y: 92 }, { x: 46, y: 92 }];
+    var trunkPts = processPoly(trunkPoly, 1.6, 2.8, 1.5, 30);
+    var balls = [
+      { x: 50, y: 24, r: 3, color: "#ff0000" },
+      { x: 42, y: 40, r: 3.5, color: "#ffd700" },
+      { x: 58, y: 46, r: 3.5, color: "#ff69b4" },
+      { x: 36, y: 60, r: 4, color: "#0000ff" },
+      { x: 50, y: 66, r: 4, color: "#ff0000" },
+      { x: 64, y: 70, r: 4, color: "#ffd700" },
+      { x: 30, y: 76, r: 4, color: "#ff69b4" },
+      { x: 70, y: 80, r: 4, color: "#00bfff" }
+    ];
+    var ballGroups = balls.map(function(b) {
+      var poly = [];
+      for (var i = 0; i < 14; i++) {
+        var ang = (i / 14) * Math.PI * 2;
+        poly.push({ x: b.x + Math.cos(ang) * b.r, y: b.y + Math.sin(ang) * b.r });
+      }
+      return { pts: processPoly(poly, 1.2, 2.0, 1.0, 20), color: b.color };
+    });
+    topPts.forEach(function(p) { addCircle(p, "#0F3D1F", (-((p.y - 14) / 22) * 2.0) + "s"); });
+    midPts.forEach(function(p) { addCircle(p, "#1E5C2F", (-((p.y - 28) / 28) * 2.0) + "s"); });
+    botPts.forEach(function(p) { addCircle(p, "#2E7D32", (-((p.y - 46) / 36) * 2.0) + "s"); });
+    trunkPts.forEach(function(p) { addCircle(p, "#6B3E1F", "0s"); });
+    ballGroups.forEach(function(bg) { bg.pts.forEach(function(p) { addCircle(p, bg.color, "0s"); }); });
+    return;
+  }
 }
 
+/* --- ПОКАЗ ПИКСЕЛЬ-АРТА --- */
 var pixelTimeout = null;
 var pixelMemberIndex = 0;
 
 function showPixelArt(memberName, memberColor) {
-  var templateName = colorTemplates[memberColor.toLowerCase()] || "star";
+  var templateName = colorToShape[memberColor.toLowerCase()] || "star";
+  
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
@@ -844,7 +939,13 @@ function showPixelArt(memberName, memberColor) {
     document.getElementById("tree-svg").classList.add("transparent");
     document.querySelectorAll(".mini-bulb").forEach(function(b){ b.classList.add("dimmed"); b.classList.remove("highlighted"); });
     document.querySelectorAll(".tree-bulb").forEach(function(b){ b.classList.add("dimmed"); b.classList.remove("highlighted"); });
-    buildPixelArt(templateName, memberColor);
+
+    var svgEl = document.getElementById("pixel-art-svg");
+    svgEl.innerHTML = "";
+    svgEl.classList.remove("active");
+    drawShape(templateName, memberColor, svgEl);
+    svgEl.classList.add("active");
+
     if (pixelTimeout) clearTimeout(pixelTimeout);
     pixelTimeout = setTimeout(function() {
       hidePixelArt();
