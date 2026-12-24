@@ -11,10 +11,7 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at top,#1
 h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(255,209,102,.4)}
 .subtitle{color:#a9bcd0;margin-bottom:20px;font-size:1.1rem}
 
-/* Кнопка Pixel Art — НАВЕРХУ, над ёлкой */
-.top-pixel-bar {
-  margin-bottom: 20px;
-}
+.top-pixel-bar { margin-bottom: 20px; }
 .pixel-btn {
   background: rgba(120, 200, 255, 0.15); color: #78c8ff;
   border: 2px solid #78c8ff; padding: 12px 28px; border-radius: 30px;
@@ -115,62 +112,16 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 }
 .pixel-art-svg.active { display: block; opacity: 1; }
 
-/* Живые анимации */
-@keyframes pulseCenter {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+/* Мигание пикселя — базовый класс */
+.px {
+  animation: pxBlink 1.5s infinite ease-in-out;
+  transform-origin: center;
+  transform-box: fill-box;
 }
-@keyframes pulseBig {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  15% { transform: scale(1.12); filter: brightness(1.4); }
-  30% { transform: scale(1); filter: brightness(1); }
-  45% { transform: scale(1.08); filter: brightness(1.3); }
-  100% { transform: scale(1); filter: brightness(1); }
+@keyframes pxBlink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
 }
-@keyframes rotateFull {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes swaySmall {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
-}
-@keyframes swayBig {
-  0%, 100% { transform: rotate(-7deg); }
-  50% { transform: rotate(7deg); }
-}
-@keyframes bounceSmall {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes flickerBright {
-  0%, 100% { filter: brightness(1); opacity: 1; }
-  40% { filter: brightness(1.8); opacity: 0.7; }
-  60% { filter: brightness(0.8); opacity: 0.9; }
-}
-@keyframes growShrink {
-  0%, 100% { transform: scale(0.95); }
-  50% { transform: scale(1.08); }
-}
-@keyframes wobbleSide {
-  0%, 100% { transform: translateX(0) rotate(-2deg); }
-  25% { transform: translateX(-4px) rotate(2deg); }
-  75% { transform: translateX(4px) rotate(-2deg); }
-}
-
-.anim-heart { animation: pulseBig 1.3s infinite cubic-bezier(0.4,0,0.6,1); transform-origin: 50% 50%; }
-.anim-lightning { animation: flickerBright 0.7s infinite steps(2, end); transform-origin: 50% 50%; }
-.anim-star { animation: pulseCenter 1.8s infinite ease-in-out; transform-origin: 50% 50%; }
-.anim-snowflake { animation: rotateFull 9s infinite linear; transform-origin: 50% 50%; }
-.anim-hat { animation: swaySmall 1.6s infinite ease-in-out; transform-origin: 50% 90%; }
-.anim-cupcake { animation: bounceSmall 0.9s infinite ease-in-out; transform-origin: 50% 50%; }
-.anim-orange { animation: swayBig 2.2s infinite ease-in-out; transform-origin: 50% 50%; }
-.anim-lime { animation: growShrink 1s infinite ease-in-out; transform-origin: 50% 50%; }
-.anim-flower { animation: rotateFull 14s infinite linear; transform-origin: 50% 50%; }
-.anim-snowman { animation: wobbleSide 1.8s infinite ease-in-out; transform-origin: 50% 80%; }
-.anim-book { animation: growShrink 2.4s infinite ease-in-out; transform-origin: 50% 50%; }
-.anim-crown { animation: pulseCenter 1.8s infinite ease-in-out, swaySmall 2.4s infinite ease-in-out; transform-origin: 50% 80%; }
-.anim-tree { animation: swayBig 2.5s infinite ease-in-out; transform-origin: 50% 95%; }
 </style>
 </head>
 <body>
@@ -178,7 +129,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 <h1>🎄 Зажигаем гирлянду 2027</h1>
 <p class="subtitle">Новогодний марафон полезных привычек • 30 ноября – 27 декабря 2026</p>
 
-<!-- КНОПКА PIXEL ART — НАВЕРХУ, НАД ЁЛКОЙ -->
 <div class="top-pixel-bar">
   <button class="pixel-btn" id="pixel-btn" onclick="cyclePixelArt()">🎨 Pixel Art</button>
 </div>
@@ -222,7 +172,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
     <button class="mode-toggle-btn" id="mode-toggle" onclick="cycleMode()">✨ Спокойный режим</button>
   </div>
 
-  <div class="filter-hint">💡 Клик по карточке/лампочке — подсветка огоньков участника. Кнопка «Pixel Art» вверху — фигура его цвета</div>
+  <div class="filter-hint">💡 Клик по карточке/лампочке — подсветка огоньков. Кнопка «Pixel Art» — светящаяся фигура</div>
   <button class="reset-btn" id="reset-filter">Показать все огоньки</button>
   <div id="last-update"></div>
 </div>
@@ -233,7 +183,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v26";
+var CACHE_KEY = "garland_data_v27";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -341,61 +291,108 @@ function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 /* ============================================================
-   SVG-ПИКСЕЛЬ-АРТ: фигуры как SVG-пути + кружки вдоль пути
+   SVG-ПИКСЕЛЬ-АРТ С ОДНОЦВЕТНЫМИ ФИГУРАМИ И МИГАЮЩИМИ ОГОНЬКАМИ
    ============================================================ */
 
-// Пути фигур в координатах 0..100 (viewBox SVG)
-var SHAPE_PATHS = {
-  heart: "M 50 88 C 20 65, 5 45, 5 28 C 5 12, 18 4, 30 4 C 40 4, 47 10, 50 18 C 53 10, 60 4, 70 4 C 82 4, 95 12, 95 28 C 95 45, 80 65, 50 88 Z",
-  lightning: "M 58 4 L 30 52 L 48 52 L 42 96 L 72 44 L 54 44 Z",
-  star: "M 50 4 L 61 37 L 96 37 L 68 58 L 78 92 L 50 71 L 22 92 L 32 58 L 4 37 L 39 37 Z",
-  snowflake: "M 50 5 L 50 95 M 5 50 L 95 50 M 18 18 L 82 82 M 82 18 L 18 82",
-  hat: "M 28 70 L 28 24 C 28 14, 72 14, 72 24 L 72 70 Z M 12 70 L 88 70 L 88 78 L 12 78 Z",
-  cupcake: "M 22 52 L 78 52 L 72 92 L 28 92 Z M 24 48 C 20 30, 80 30, 76 48 Z M 46 26 C 46 20, 54 20, 54 26 C 54 32, 46 32, 46 26 Z",
-  orange: "M 50 8 A 42 42 0 1 1 49.9 8 Z",
-  lime: "M 15 55 L 50 15 L 85 55 A 40 40 0 0 1 15 55 Z",
-  flower: "M 50 50 C 44 36, 28 34, 26 46 C 24 58, 38 62, 50 50 C 62 36, 76 34, 78 46 C 80 58, 66 62, 50 50 M 50 50 C 44 64, 28 66, 26 54 C 24 42, 38 38, 50 50 C 62 64, 76 66, 78 54 C 80 42, 66 38, 50 50",
-  snowman: "M 50 6 A 12 12 0 1 1 49.9 6 Z M 50 22 A 18 18 0 1 1 49.9 22 Z M 50 46 A 24 24 0 1 1 49.9 46 Z",
-  book: "M 8 30 L 50 38 L 92 30 L 92 78 L 50 86 L 8 78 Z M 50 38 L 50 86",
-  crown: "M 12 78 L 12 32 L 28 52 L 50 20 L 72 52 L 88 32 L 88 78 Z M 12 78 L 88 78",
-  tree: "M 50 6 L 78 42 L 68 42 L 86 68 L 74 68 L 92 94 L 8 94 L 26 68 L 14 68 L 32 42 L 22 42 Z"
+// Описание фигур: путь + доп. цвет + тип анимации
+// Тип анимации: pulse (по центру), waveDown (сверху вниз), waveUp (снизу вверх),
+// radial (по кругу от центра), clock (по часовой стрелке), rays (лучи по очереди)
+var SHAPES = {
+  heart: {
+    path: "M 50 88 C 20 65, 5 45, 5 28 C 5 12, 18 4, 30 4 C 40 4, 47 10, 50 18 C 53 10, 60 4, 70 4 C 82 4, 95 12, 95 28 C 95 45, 80 65, 50 88 Z",
+    extraColor: null,
+    anim: "heart"
+  },
+  lightning: {
+    path: "M 58 4 L 30 52 L 48 52 L 42 96 L 72 44 L 54 44 Z",
+    extraColor: null,
+    anim: "down"
+  },
+  star: {
+    path: "M 50 4 L 61 37 L 96 37 L 68 58 L 78 92 L 50 71 L 22 92 L 32 58 L 4 37 L 39 37 Z",
+    extraColor: null,
+    anim: "rays"
+  },
+  snowflake: {
+    path: "M 50 5 L 50 95 M 5 50 L 95 50 M 18 18 L 82 82 M 82 18 L 18 82",
+    extraColor: "#ffffff",
+    anim: "clock"
+  },
+  crystal: {
+    path: "M 50 5 L 82 30 L 82 70 L 50 95 L 18 70 L 18 30 Z",
+    extraColor: "#ffffff",
+    anim: "clock"
+  },
+  cupcake: {
+    path: "M 22 52 L 78 52 L 72 92 L 28 92 Z M 24 48 C 20 30, 80 30, 76 48 Z",
+    extraColor: "#ff0000",
+    anim: "down"
+  },
+  orange: {
+    path: "M 50 8 A 42 42 0 1 1 49.9 8 Z",
+    extraColor: "#228b22",
+    extraPath: "M 50 12 L 62 6 L 58 16 Z",
+    anim: "radial"
+  },
+  lime: {
+    path: "M 15 55 L 50 15 L 85 55 A 40 40 0 0 1 15 55 Z",
+    extraColor: null,
+    anim: "radial"
+  },
+  flower: {
+    path: "M 50 50 C 44 36, 28 34, 26 46 C 24 58, 38 62, 50 50 C 62 36, 76 34, 78 46 C 80 58, 66 62, 50 50 M 50 50 C 44 64, 28 66, 26 54 C 24 42, 38 38, 50 50 C 62 64, 76 66, 78 54 C 80 42, 66 38, 50 50",
+    extraColor: "#228b22",
+    extraPath: "M 50 55 L 50 95",
+    anim: "clock"
+  },
+  snowman: {
+    path: "M 50 6 A 12 12 0 1 1 49.9 6 Z M 50 22 A 18 18 0 1 1 49.9 22 Z M 50 46 A 24 24 0 1 1 49.9 46 Z",
+    extraColor: "#ffa500",
+    extraPath: "M 50 30 L 62 34 L 50 38 Z",
+    anim: "down"
+  },
+  clover: {
+    path: "M 50 50 C 35 35, 20 50, 35 65 C 20 80, 35 95, 50 80 C 65 95, 80 80, 65 65 C 80 50, 65 35, 50 50 Z",
+    extraColor: "#228b22",
+    extraPath: "M 50 65 L 50 95",
+    anim: "rays"
+  },
+  crown: {
+    path: "M 12 78 L 12 32 L 28 52 L 50 20 L 72 52 L 88 32 L 88 78 Z M 12 78 L 88 78",
+    extraColor: "#ffffff",
+    anim: "rays"
+  },
+  tree: {
+    path: "M 50 6 L 78 42 L 68 42 L 86 68 L 74 68 L 92 94 L 8 94 L 26 68 L 14 68 L 32 42 L 22 42 Z",
+    extraColor: "#ffd700",
+    extraPath: "M 50 5 L 55 15 L 45 15 Z",
+    anim: "up"
+  },
+  flamingo: {
+    path: "M 60 10 C 50 10, 45 20, 50 30 L 35 45 L 25 70 L 30 85 L 45 80 L 50 65 L 60 50 L 70 55 L 75 70 L 85 65 L 80 45 L 70 30 C 72 20, 68 10, 60 10 Z M 60 10 L 65 4 L 70 12",
+    extraColor: "#000000",
+    extraPath: "M 58 14 A 3 3 0 1 1 57.9 14",
+    anim: "up"
+  }
 };
 
-// Соответствие цвет → фигура
 var colorTemplates = {
   "#ff0000": "heart",
   "#ffff00": "lightning",
   "#0000ff": "star",
   "#00bfff": "snowflake",
-  "#9400d3": "hat",
-  "#ff69b4": "cupcake",
+  "#9400d3": "crystal",
+  "#ff69b4": "flamingo",
   "#ffa500": "orange",
   "#00ff00": "lime",
   "#e6e6fa": "flower",
   "#ffffff": "snowman",
-  "#808000": "book",
+  "#808000": "clover",
   "#ffd700": "crown",
   "#228b22": "tree"
 };
 
-// Анимационный класс для фигуры
-var animClassMap = {
-  "heart": "anim-heart",
-  "lightning": "anim-lightning",
-  "star": "anim-star",
-  "snowflake": "anim-snowflake",
-  "hat": "anim-hat",
-  "cupcake": "anim-cupcake",
-  "orange": "anim-orange",
-  "lime": "anim-lime",
-  "flower": "anim-flower",
-  "snowman": "anim-snowman",
-  "book": "anim-book",
-  "crown": "anim-crown",
-  "tree": "anim-tree"
-};
-
-// Сгенерировать точки вдоль SVG-пути через временный <path> и getPointAtLength
+// Сгенерировать точки вдоль пути
 function getPointsAlongPath(pathD, step) {
   var svgNS = "http://www.w3.org/2000/svg";
   var temp = document.createElementNS(svgNS, "path");
@@ -416,7 +413,7 @@ function getPointsAlongPath(pathD, step) {
   return pts;
 }
 
-// Заполнить внутренность фигуры сеткой точек и отфильтровать через SVG isPointInFill
+// Залить внутренность сеткой
 function getFilledPoints(pathD, gridSize) {
   var svgNS = "http://www.w3.org/2000/svg";
   var svgTest = document.createElementNS(svgNS, "svg");
@@ -444,30 +441,66 @@ function getFilledPoints(pathD, gridSize) {
   return pts;
 }
 
-// Построить пиксель-арт для участника
-function buildPixelArt(templateName, memberColor, colleagueColors) {
+// Вычислить фазу (задержку анимации) для пикселя по типу анимации
+function computeDelay(anim, p) {
+  // Возвращаем значение 0..1 — фазу
+  var dx = p.x - 50, dy = p.y - 50;
+  var dist = Math.sqrt(dx * dx + dy * dy);
+  var angle = Math.atan2(dy, dx); // -PI..PI
+  
+  if (anim === "heart") {
+    // Двойной удар: две группы с разной фазой
+    var g = (Math.floor(dist / 8)) % 2;
+    return g === 0 ? 0 : 0.25;
+  }
+  if (anim === "down") {
+    return p.y / 100;
+  }
+  if (anim === "up") {
+    return 1 - p.y / 100;
+  }
+  if (anim === "radial") {
+    return dist / 70;
+  }
+  if (anim === "clock") {
+    return ((angle + Math.PI) / (2 * Math.PI));
+  }
+  if (anim === "rays") {
+    // Лучи: чередуем по углу
+    var a = (angle + Math.PI) / (2 * Math.PI);
+    return a;
+  }
+  return 0;
+}
+
+// Длительность анимации для каждого типа (сек)
+var ANIM_DURATION = {
+  heart: 1.4,
+  down: 1.8,
+  up: 1.8,
+  radial: 1.8,
+  clock: 2.5,
+  rays: 1.8
+};
+
+function buildPixelArt(templateName, memberColor) {
   var svgEl = document.getElementById("pixel-art-svg");
   svgEl.innerHTML = "";
   svgEl.classList.remove("active");
 
-  var pathD = SHAPE_PATHS[templateName];
-  if (!pathD) return;
+  var shape = SHAPES[templateName];
+  if (!shape) return;
 
   var svgNS = "http://www.w3.org/2000/svg";
-
-  // Группа для анимации
   var group = document.createElementNS(svgNS, "g");
-  var animClass = animClassMap[templateName] || "";
-  if (animClass) group.setAttribute("class", animClass);
   svgEl.appendChild(group);
 
-  // Контурные точки (вдоль пути)
-  var contourPts = getPointsAlongPath(pathD, 1.6);
-  // Внутренние точки (сетка с шагом 3.5)
-  var fillPts = getFilledPoints(pathD, 3.5);
+  // Контур + заливка
+  var contour = getPointsAlongPath(shape.path, 1.5);
+  var fill = getFilledPoints(shape.path, 3.5);
+  var allPts = contour.concat(fill);
 
-  // Объединяем и убираем дубликаты (близкие точки)
-  var allPts = contourPts.concat(fillPts);
+  // Удаляем дубликаты
   var filtered = [];
   for (var i = 0; i < allPts.length; i++) {
     var p = allPts[i];
@@ -475,46 +508,63 @@ function buildPixelArt(templateName, memberColor, colleagueColors) {
     for (var j = 0; j < filtered.length; j++) {
       var dx = p.x - filtered[j].x;
       var dy = p.y - filtered[j].y;
-      if (dx * dx + dy * dy < 2.2 * 2.2) { tooClose = true; break; }
+      if (dx * dx + dy * dy < 2.0 * 2.0) { tooClose = true; break; }
     }
     if (!tooClose) filtered.push(p);
   }
 
-  // Ограничиваем число точек, чтобы не перегружать
-  if (filtered.length > 320) {
-    var step = Math.ceil(filtered.length / 320);
+  if (filtered.length > 340) {
+    var step = Math.ceil(filtered.length / 340);
     var reduced = [];
     for (var k = 0; k < filtered.length; k += step) reduced.push(filtered[k]);
     filtered = reduced;
   }
 
-  // Рисуем кружки
-  filtered.forEach(function(p) {
-    var useColleague = Math.random() < 0.3 && colleagueColors.length > 0;
-    var color = useColleague ? colleagueColors[Math.floor(Math.random() * colleagueColors.length)] : memberColor;
+  var anim = shape.anim || "radial";
+  var dur = ANIM_DURATION[anim] || 1.8;
 
+  // Рисуем пиксели с задержкой
+  filtered.forEach(function(p) {
     var circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("cx", p.x);
     circle.setAttribute("cy", p.y);
     circle.setAttribute("r", 1.0);
-    circle.setAttribute("fill", color);
-    circle.setAttribute("opacity", "0.95");
-    circle.style.filter = "drop-shadow(0 0 2px " + color + ")";
+    circle.setAttribute("fill", memberColor);
+    circle.setAttribute("opacity", "1");
+    circle.style.filter = "drop-shadow(0 0 2px " + memberColor + ")";
+    var phase = computeDelay(anim, p);
+    circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
+    circle.style.animationDelay = (-phase * dur) + "s";
     group.appendChild(circle);
   });
+
+  // Дополнительный цвет (если есть)
+  if (shape.extraColor && shape.extraPath) {
+    var extraContour = getPointsAlongPath(shape.extraPath, 1.5);
+    extraContour.forEach(function(p) {
+      var circle = document.createElementNS(svgNS, "circle");
+      circle.setAttribute("cx", p.x);
+      circle.setAttribute("cy", p.y);
+      circle.setAttribute("r", 1.0);
+      circle.setAttribute("fill", shape.extraColor);
+      circle.setAttribute("opacity", "1");
+      circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor + ")";
+      circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
+      circle.style.animationDelay = "0s";
+      group.appendChild(circle);
+    });
+  }
 
   svgEl.classList.add("active");
 }
 
+var pixelTimeout = null;
+var pixelMemberIndex = 0;
+
 function showPixelArt(memberName, memberColor) {
   var templateName = colorTemplates[memberColor.toLowerCase()] || "star";
 
-  var colleagueColors = [];
-  currentData.forEach(function(m) {
-    if (m.name !== memberName && m.color) colleagueColors.push(m.color);
-  });
-
-  // Сначала — вспышка огоньков участника
+  // Вспышка огоньков участника
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
@@ -524,13 +574,12 @@ function showPixelArt(memberName, memberColor) {
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
   });
 
-  // Через 600 мс — притухаем всё и показываем фигуру
   setTimeout(function() {
     document.getElementById("tree-svg").classList.add("transparent");
     document.querySelectorAll(".mini-bulb").forEach(function(b){ b.classList.add("dimmed"); b.classList.remove("highlighted"); });
     document.querySelectorAll(".tree-bulb").forEach(function(b){ b.classList.add("dimmed"); b.classList.remove("highlighted"); });
 
-    buildPixelArt(templateName, memberColor, colleagueColors);
+    buildPixelArt(templateName, memberColor);
 
     if (pixelTimeout) clearTimeout(pixelTimeout);
     pixelTimeout = setTimeout(function() {
@@ -549,12 +598,8 @@ function hidePixelArt() {
   if (pixelTimeout) { clearTimeout(pixelTimeout); pixelTimeout = null; }
 }
 
-var pixelTimeout = null;
-var pixelMemberIndex = 0;
-
 function cyclePixelArt() {
   if (currentData.length === 0) return;
-  // Сбросим всё предыдущее
   resetHighlight();
   if (pixelMemberIndex >= currentData.length) pixelMemberIndex = 0;
   var member = currentData[pixelMemberIndex];
