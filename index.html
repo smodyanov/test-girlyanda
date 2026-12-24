@@ -112,12 +112,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 }
 .pixel-art-svg.active { display: block; opacity: 1; }
 
-/* Мигание пикселя — базовый класс */
-.px {
-  animation: pxBlink 1.5s infinite ease-in-out;
-  transform-origin: center;
-  transform-box: fill-box;
-}
 @keyframes pxBlink {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
@@ -183,7 +177,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v27";
+var CACHE_KEY = "garland_data_v28";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -291,75 +285,84 @@ function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 /* ============================================================
-   SVG-ПИКСЕЛЬ-АРТ С ОДНОЦВЕТНЫМИ ФИГУРАМИ И МИГАЮЩИМИ ОГОНЬКАМИ
+   ФИГУРЫ: основной путь + доп. цвет + доп. путь + тип анимации
    ============================================================ */
-
-// Описание фигур: путь + доп. цвет + тип анимации
-// Тип анимации: pulse (по центру), waveDown (сверху вниз), waveUp (снизу вверх),
-// radial (по кругу от центра), clock (по часовой стрелке), rays (лучи по очереди)
 var SHAPES = {
   heart: {
     path: "M 50 88 C 20 65, 5 45, 5 28 C 5 12, 18 4, 30 4 C 40 4, 47 10, 50 18 C 53 10, 60 4, 70 4 C 82 4, 95 12, 95 28 C 95 45, 80 65, 50 88 Z",
     extraColor: null,
     anim: "heart"
   },
-  lightning: {
-    path: "M 58 4 L 30 52 L 48 52 L 42 96 L 72 44 L 54 44 Z",
-    extraColor: null,
+  bulb: {
+    // Стекло лампочки
+    path: "M 50 6 C 34 6, 26 22, 26 38 C 26 52, 36 60, 40 68 L 60 68 C 64 60, 74 52, 74 38 C 74 22, 66 6, 50 6 Z",
+    extraColor: "#9e9e9e", // серый цоколь
+    extraPath: "M 42 68 L 58 68 L 58 88 L 42 88 Z M 42 78 L 58 78",
     anim: "down"
   },
-  star: {
-    path: "M 50 4 L 61 37 L 96 37 L 68 58 L 78 92 L 50 71 L 22 92 L 32 58 L 4 37 L 39 37 Z",
-    extraColor: null,
-    anim: "rays"
+  diamond: {
+    // Бриллиант
+    path: "M 50 6 L 82 36 L 50 94 L 18 36 Z M 18 36 L 82 36 M 50 6 L 38 36 L 50 94 L 62 36 L 50 6",
+    extraColor: "#ffffff",
+    anim: "radial"
   },
   snowflake: {
-    path: "M 50 5 L 50 95 M 5 50 L 95 50 M 18 18 L 82 82 M 82 18 L 18 82",
+    // Сложная снежинка: 6 лучей + боковые веточки
+    path: "M 50 5 L 50 95 M 6 50 L 94 50 M 17 17 L 83 83 M 83 17 L 17 83 M 30 30 L 30 22 M 30 30 L 22 30 M 70 30 L 70 22 M 70 30 L 78 30 M 30 70 L 30 78 M 30 70 L 22 70 M 70 70 L 70 78 M 70 70 L 78 70",
     extraColor: "#ffffff",
     anim: "clock"
   },
-  crystal: {
-    path: "M 50 5 L 82 30 L 82 70 L 50 95 L 18 70 L 18 30 Z",
-    extraColor: "#ffffff",
-    anim: "clock"
-  },
-  cupcake: {
-    path: "M 22 52 L 78 52 L 72 92 L 28 92 Z M 24 48 C 20 30, 80 30, 76 48 Z",
-    extraColor: "#ff0000",
-    anim: "down"
-  },
-  orange: {
-    path: "M 50 8 A 42 42 0 1 1 49.9 8 Z",
-    extraColor: "#228b22",
-    extraPath: "M 50 12 L 62 6 L 58 16 Z",
-    anim: "radial"
-  },
-  lime: {
-    path: "M 15 55 L 50 15 L 85 55 A 40 40 0 0 1 15 55 Z",
+  text: {
+    // Бегущая строка «С НОВЫМ ГОДОМ!» — отдельный режим (рисуется буквами)
+    path: "M 0 40 L 100 40 L 100 60 L 0 60 Z", // рамка — не используется для точек
     extraColor: null,
-    anim: "radial"
+    anim: "text",
+    isText: true
+  },
+  flamingo: {
+    // Фламинго в полный рост на одной ноге
+    path: "M 48 6 C 40 6, 36 14, 38 22 L 30 32 L 28 55 L 34 78 L 32 92 M 34 78 L 42 78 L 42 92 M 46 50 L 60 46 L 64 34 L 58 28 L 50 32 Z M 58 8 L 64 4 L 66 12",
+    extraColor: "#000000",
+    extraPath: "M 45 10 A 2.5 2.5 0 1 1 44.9 10",
+    anim: "up"
+  },
+  tea: {
+    // Кружка чая с паром
+    path: "M 26 42 L 70 42 L 66 86 L 30 86 Z M 70 50 C 80 50, 80 70, 70 70",
+    extraColor: "#ffffff",
+    extraPath: "M 38 30 C 36 24, 42 20, 40 14 M 50 30 C 48 24, 54 20, 52 14 M 62 30 C 60 24, 66 20, 64 14",
+    anim: "up"
   },
   flower: {
-    path: "M 50 50 C 44 36, 28 34, 26 46 C 24 58, 38 62, 50 50 C 62 36, 76 34, 78 46 C 80 58, 66 62, 50 50 M 50 50 C 44 64, 28 66, 26 54 C 24 42, 38 38, 50 50 C 62 64, 76 66, 78 54 C 80 42, 66 38, 50 50",
+    // Цветок с 8 лепестками + стебель + листья
+    path: "M 50 50 C 38 40, 20 42, 22 30 C 24 18, 38 20, 50 50 M 50 50 C 62 40, 80 42, 78 30 C 76 18, 62 20, 50 50 M 50 50 C 40 38, 42 20, 30 22 C 18 24, 20 38, 50 50 M 50 50 C 60 38, 58 20, 70 22 C 82 24, 80 38, 50 50 M 50 50 C 38 60, 40 78, 30 76 C 20 74, 22 60, 50 50 M 50 50 C 62 60, 60 78, 70 76 C 80 74, 78 60, 50 50 M 50 50 C 50 36, 40 26, 50 22 C 60 26, 50 36, 50 50",
     extraColor: "#228b22",
-    extraPath: "M 50 55 L 50 95",
+    extraPath: "M 50 56 L 50 92 M 50 68 L 38 60 M 50 80 L 62 72",
     anim: "clock"
   },
   snowman: {
-    path: "M 50 6 A 12 12 0 1 1 49.9 6 Z M 50 22 A 18 18 0 1 1 49.9 22 Z M 50 46 A 24 24 0 1 1 49.9 46 Z",
+    // Снеговик: 3 шара + ведро на голове + морковка на голове
+    path: "M 50 18 A 14 14 0 1 1 49.9 18 Z M 50 46 A 20 20 0 1 1 49.9 46 Z M 50 82 A 22 22 0 1 1 49.9 82 Z",
     extraColor: "#ffa500",
-    extraPath: "M 50 30 L 62 34 L 50 38 Z",
+    extraPath: "M 44 14 L 34 16 L 44 20 Z", // морковка на голове
+    extraColor2: "#555555",
+    extraPath2: "M 40 6 L 60 6 L 64 18 L 36 18 Z M 36 18 L 64 18", // ведро
     anim: "down"
   },
-  clover: {
-    path: "M 50 50 C 35 35, 20 50, 35 65 C 20 80, 35 95, 50 80 C 65 95, 80 80, 65 65 C 80 50, 65 35, 50 50 Z",
+  bottle: {
+    // Бутылка оливкового масла
+    path: "M 40 8 L 60 8 L 60 22 L 72 34 L 72 92 L 28 92 L 28 34 L 40 22 Z M 40 8 L 40 18 M 60 8 L 60 18 M 28 46 L 72 46",
     extraColor: "#228b22",
-    extraPath: "M 50 65 L 50 95",
-    anim: "rays"
+    extraPath: "M 40 56 L 60 66 M 40 70 L 60 60",
+    anim: "down"
   },
   crown: {
+    // Корона + разноцветные кристаллы
     path: "M 12 78 L 12 32 L 28 52 L 50 20 L 72 52 L 88 32 L 88 78 Z M 12 78 L 88 78",
-    extraColor: "#ffffff",
+    extraColor: "#ff0000",
+    extraPath: "M 50 40 A 3 3 0 1 1 49.9 40 M 25 66 A 3 3 0 1 1 24.9 66 M 75 66 A 3 3 0 1 1 74.9 66",
+    extraColor2: "#0000ff",
+    extraPath2: "M 38 58 A 2.5 2.5 0 1 1 37.9 58 M 62 58 A 2.5 2.5 0 1 1 61.9 58",
     anim: "rays"
   },
   tree: {
@@ -367,32 +370,25 @@ var SHAPES = {
     extraColor: "#ffd700",
     extraPath: "M 50 5 L 55 15 L 45 15 Z",
     anim: "up"
-  },
-  flamingo: {
-    path: "M 60 10 C 50 10, 45 20, 50 30 L 35 45 L 25 70 L 30 85 L 45 80 L 50 65 L 60 50 L 70 55 L 75 70 L 85 65 L 80 45 L 70 30 C 72 20, 68 10, 60 10 Z M 60 10 L 65 4 L 70 12",
-    extraColor: "#000000",
-    extraPath: "M 58 14 A 3 3 0 1 1 57.9 14",
-    anim: "up"
   }
 };
 
 var colorTemplates = {
   "#ff0000": "heart",
-  "#ffff00": "lightning",
-  "#0000ff": "star",
+  "#ffff00": "bulb",
+  "#0000ff": "diamond",
   "#00bfff": "snowflake",
-  "#9400d3": "crystal",
+  "#9400d3": "text",
   "#ff69b4": "flamingo",
   "#ffa500": "orange",
-  "#00ff00": "lime",
+  "#00ff00": "tea",
   "#e6e6fa": "flower",
   "#ffffff": "snowman",
-  "#808000": "clover",
+  "#808000": "bottle",
   "#ffd700": "crown",
   "#228b22": "tree"
 };
 
-// Сгенерировать точки вдоль пути
 function getPointsAlongPath(pathD, step) {
   var svgNS = "http://www.w3.org/2000/svg";
   var temp = document.createElementNS(svgNS, "path");
@@ -400,7 +396,6 @@ function getPointsAlongPath(pathD, step) {
   temp.style.visibility = "hidden";
   temp.style.position = "absolute";
   document.body.appendChild(temp);
-
   var totalLen = temp.getTotalLength();
   var pts = [];
   var n = Math.max(20, Math.floor(totalLen / step));
@@ -413,7 +408,6 @@ function getPointsAlongPath(pathD, step) {
   return pts;
 }
 
-// Залить внутренность сеткой
 function getFilledPoints(pathD, gridSize) {
   var svgNS = "http://www.w3.org/2000/svg";
   var svgTest = document.createElementNS(svgNS, "svg");
@@ -424,16 +418,13 @@ function getFilledPoints(pathD, gridSize) {
   pathEl.setAttribute("d", pathD);
   svgTest.appendChild(pathEl);
   document.body.appendChild(svgTest);
-
   var pts = [];
   for (var x = 0; x <= 100; x += gridSize) {
     for (var y = 0; y <= 100; y += gridSize) {
       var svgPt = svgTest.createSVGPoint();
       svgPt.x = x; svgPt.y = y;
       if (typeof pathEl.isPointInFill === "function") {
-        try {
-          if (pathEl.isPointInFill(svgPt)) pts.push({ x: x, y: y });
-        } catch (e) {}
+        try { if (pathEl.isPointInFill(svgPt)) pts.push({ x: x, y: y }); } catch (e) {}
       }
     }
   }
@@ -441,46 +432,24 @@ function getFilledPoints(pathD, gridSize) {
   return pts;
 }
 
-// Вычислить фазу (задержку анимации) для пикселя по типу анимации
 function computeDelay(anim, p) {
-  // Возвращаем значение 0..1 — фазу
   var dx = p.x - 50, dy = p.y - 50;
   var dist = Math.sqrt(dx * dx + dy * dy);
-  var angle = Math.atan2(dy, dx); // -PI..PI
-  
+  var angle = Math.atan2(dy, dx);
   if (anim === "heart") {
-    // Двойной удар: две группы с разной фазой
     var g = (Math.floor(dist / 8)) % 2;
     return g === 0 ? 0 : 0.25;
   }
-  if (anim === "down") {
-    return p.y / 100;
-  }
-  if (anim === "up") {
-    return 1 - p.y / 100;
-  }
-  if (anim === "radial") {
-    return dist / 70;
-  }
-  if (anim === "clock") {
-    return ((angle + Math.PI) / (2 * Math.PI));
-  }
-  if (anim === "rays") {
-    // Лучи: чередуем по углу
-    var a = (angle + Math.PI) / (2 * Math.PI);
-    return a;
-  }
+  if (anim === "down") return p.y / 100;
+  if (anim === "up") return 1 - p.y / 100;
+  if (anim === "radial") return dist / 70;
+  if (anim === "clock") return ((angle + Math.PI) / (2 * Math.PI));
+  if (anim === "rays") return (angle + Math.PI) / (2 * Math.PI);
   return 0;
 }
 
-// Длительность анимации для каждого типа (сек)
 var ANIM_DURATION = {
-  heart: 1.4,
-  down: 1.8,
-  up: 1.8,
-  radial: 1.8,
-  clock: 2.5,
-  rays: 1.8
+  heart: 1.4, down: 1.8, up: 1.8, radial: 1.8, clock: 2.5, rays: 1.8
 };
 
 function buildPixelArt(templateName, memberColor) {
@@ -492,15 +461,20 @@ function buildPixelArt(templateName, memberColor) {
   if (!shape) return;
 
   var svgNS = "http://www.w3.org/2000/svg";
+
+  // Особый режим — текст
+  if (shape.isText) {
+    buildTextArt(memberColor, svgNS, svgEl);
+    return;
+  }
+
   var group = document.createElementNS(svgNS, "g");
   svgEl.appendChild(group);
 
-  // Контур + заливка
   var contour = getPointsAlongPath(shape.path, 1.5);
   var fill = getFilledPoints(shape.path, 3.5);
   var allPts = contour.concat(fill);
 
-  // Удаляем дубликаты
   var filtered = [];
   for (var i = 0; i < allPts.length; i++) {
     var p = allPts[i];
@@ -523,7 +497,6 @@ function buildPixelArt(templateName, memberColor) {
   var anim = shape.anim || "radial";
   var dur = ANIM_DURATION[anim] || 1.8;
 
-  // Рисуем пиксели с задержкой
   filtered.forEach(function(p) {
     var circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("cx", p.x);
@@ -538,7 +511,6 @@ function buildPixelArt(templateName, memberColor) {
     group.appendChild(circle);
   });
 
-  // Дополнительный цвет (если есть)
   if (shape.extraColor && shape.extraPath) {
     var extraContour = getPointsAlongPath(shape.extraPath, 1.5);
     extraContour.forEach(function(p) {
@@ -547,13 +519,92 @@ function buildPixelArt(templateName, memberColor) {
       circle.setAttribute("cy", p.y);
       circle.setAttribute("r", 1.0);
       circle.setAttribute("fill", shape.extraColor);
-      circle.setAttribute("opacity", "1");
       circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor + ")";
       circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
       circle.style.animationDelay = "0s";
       group.appendChild(circle);
     });
   }
+  if (shape.extraColor2 && shape.extraPath2) {
+    var extraContour2 = getPointsAlongPath(shape.extraPath2, 1.5);
+    extraContour2.forEach(function(p) {
+      var circle = document.createElementNS(svgNS, "circle");
+      circle.setAttribute("cx", p.x);
+      circle.setAttribute("cy", p.y);
+      circle.setAttribute("r", 1.0);
+      circle.setAttribute("fill", shape.extraColor2);
+      circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor2 + ")";
+      circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
+      circle.style.animationDelay = "0s";
+      group.appendChild(circle);
+    });
+  }
+
+  svgEl.classList.add("active");
+}
+
+/* --- БЕГУЩАЯ СТРОКА --- */
+function buildTextArt(memberColor, svgNS, svgEl) {
+  var text = "С НОВЫМ ГОДОМ!";
+  var group = document.createElementNS(svgNS, "g");
+  svgEl.appendChild(group);
+
+  // Простой пиксельный шрифт (5x7) для букв
+  var font = {
+    "С": ["01111","10000","10000","10000","10000","10000","01111"],
+    " ": ["00000","00000","00000","00000","00000","00000","00000"],
+    "Н": ["10001","10001","10001","11111","10001","10001","10001"],
+    "О": ["01110","10001","10001","10001","10001","10001","01110"],
+    "В": ["11110","10001","10001","11110","10001","10001","11110"],
+    "Ы": ["10001","10001","10001","11111","10001","10001","10001"],
+    "М": ["10001","11011","10101","10001","10001","10001","10001"],
+    "Г": ["11111","10000","10000","10000","10000","10000","10000"],
+    "Д": ["00110","01010","01010","01010","01010","11111","10001"],
+    "!": ["00100","00100","00100","00100","00100","00000","00100"]
+  };
+
+  var pixelSize = 1.2;
+  var charSpacing = 6;
+  var lineWidth = text.length * charSpacing;
+  var startX = 50 - lineWidth / 2;
+  var startY = 30;
+
+  var allPixels = [];
+  for (var ci = 0; ci < text.length; ci++) {
+    var ch = text[ci];
+    var glyph = font[ch];
+    if (!glyph) continue;
+    for (var r = 0; r < glyph.length; r++) {
+      for (var c = 0; c < glyph[r].length; c++) {
+        if (glyph[r][c] === '1') {
+          allPixels.push({
+            x: startX + ci * charSpacing + c * pixelSize,
+            y: startY + r * pixelSize,
+            charIndex: ci
+          });
+        }
+      }
+    }
+  }
+
+  // Ограничиваем — берём шаг, чтобы было ~200-300 точек
+  var step = Math.max(1, Math.ceil(allPixels.length / 260));
+  var chosen = [];
+  for (var i = 0; i < allPixels.length; i += step) chosen.push(allPixels[i]);
+
+  chosen.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.0);
+    circle.setAttribute("fill", memberColor);
+    circle.style.filter = "drop-shadow(0 0 2px " + memberColor + ")";
+    // Бегущая строка: задержка зависит от позиции по X
+    var phase = (p.x / 100);
+    circle.style.animation = "pxBlink 1.5s infinite ease-in-out";
+    circle.style.animationDelay = (-phase * 1.5) + "s";
+    group.appendChild(circle);
+  });
 
   svgEl.classList.add("active");
 }
@@ -564,7 +615,6 @@ var pixelMemberIndex = 0;
 function showPixelArt(memberName, memberColor) {
   var templateName = colorTemplates[memberColor.toLowerCase()] || "star";
 
-  // Вспышка огоньков участника
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
