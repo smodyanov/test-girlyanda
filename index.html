@@ -10,7 +10,6 @@ body{margin:0;font-family:sans-serif;background:radial-gradient(circle at top,#1
 .container{max-width:1000px;margin:0 auto;text-align:center}
 h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(255,209,102,.4)}
 .subtitle{color:#a9bcd0;margin-bottom:20px;font-size:1.1rem}
-
 .top-pixel-bar { margin-bottom: 20px; }
 .pixel-btn {
   background: rgba(120, 200, 255, 0.15); color: #78c8ff;
@@ -20,24 +19,19 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 }
 .pixel-btn:hover { background: rgba(120, 200, 255, 0.3); transform: scale(1.05); }
 .pixel-btn:active { transform: scale(0.95); }
-
 .tree-section{background:rgba(28,37,65,.6);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 20px;margin-bottom:30px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .tree-scene-wrap{width:100%;max-width:680px;margin:0 auto}
 .tree-scene{position:relative;width:100%;padding-bottom:131.25%}
 .tree-scene-inner{position:absolute;top:0;left:0;right:0;bottom:0}
-
 .bg-garland{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:visible}
 .tree-svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;transition:opacity 0.4s ease;}
 .tree-svg.transparent { opacity: 0.15; }
-
 .mini-bulb{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s,opacity .3s,box-shadow .3s;cursor:pointer;z-index:0;pointer-events:auto}
 .mini-bulb.dimmed{opacity:.08!important;animation:none!important}
 .mini-bulb.highlighted{transform:translate(-50%,-50%) scale(2.2);z-index:3; box-shadow:0 0 20px currentColor, 0 0 40px currentColor!important;}
-
 .tree-bulb{position:absolute;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s,box-shadow .3s, opacity .3s;cursor:pointer;z-index:2;animation:twinkle 2.5s infinite alternate;}
 .tree-bulb.dimmed{opacity:.25!important;animation:none}
 .tree-bulb.highlighted{transform:translate(-50%,-50%) scale(1.35);z-index:5}
-
 @keyframes twinkle{0%{opacity:.85;filter:brightness(1)}100%{opacity:1;filter:brightness(1.5)}}
 @keyframes waveAnim {
   0%, 100% { opacity: 0.3; filter: brightness(0.8); transform: translate(-50%,-50%) scale(1); }
@@ -52,12 +46,10 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   90% { opacity: 1; transform: translate(-50%,-50%) scale(2.5); filter: brightness(3) drop-shadow(0 0 15px white); }
   100% { opacity: 0; transform: translate(-50%,-50%) scale(3); filter: brightness(3); }
 }
-
 .timer-container { margin-top: 25px; padding: 15px; background: rgba(11,19,43,.7); border-radius: 16px; border: 1px solid rgba(255,209,102,.3); display: inline-block; }
 .timer-title { font-size: 0.9rem; color: #a9bcd0; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
 .timer-digits { font-size: 1.8rem; font-weight: bold; color: #ffd166; font-variant-numeric: tabular-nums; }
 .timer-digits span { color: #f8f9fa; font-size: 1.2rem; margin: 0 4px; }
-
 .mode-toggle-btn {
   margin-top: 20px; background: rgba(255,209,102,0.15); color: #ffd166;
   border: 2px solid #ffd166; padding: 10px 24px; border-radius: 30px;
@@ -66,17 +58,13 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 }
 .mode-toggle-btn:hover { background: rgba(255,209,102,0.3); }
 .mode-toggle-btn:active { transform: scale(0.95); }
-
 .stats-bar{display:flex;justify-content:center;gap:20px;margin-top:25px;flex-wrap:wrap}
 .stat-box{ flex:1 1 160px; max-width:220px; background:rgba(11,19,43,.7); padding:15px 10px; border-radius:12px; border:1px solid rgba(255,209,102,.3); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; }
 .stat-number{font-size:1.8rem;font-weight:bold;color:#ffd166;line-height:1.1}
 .stat-label{font-size:0.9rem;color:#a9bcd0;line-height:1.2}
-
 .filter-hint{margin-top:20px;font-size:.9rem;color:#a9bcd0}
 .reset-btn{display:none;margin:12px auto 0;background:#ffd166;color:#0b132b;border:none;padding:8px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:.9rem}
-
 .section-title{font-size:1.6rem;margin:40px 0 20px;color:#fff}
-
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;text-align:left}
 .member-card{background:#1c2541;border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:12px;transition:transform .25s, box-shadow .25s;cursor:pointer}
 .member-card:hover{transform:translateY(-4px)}
@@ -88,7 +76,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 .member-card.expanded .habit-tag { font-size:1rem; }
 .member-card.expanded .bulb-counter { font-size:1.1rem; padding:10px 18px; }
 .member-card.expanded .wish-box { font-size:1.15rem; padding:20px; line-height:1.6; }
-
 .member-header{display:flex;align-items:center;gap:15px}
 .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex-shrink:0;background:#2b3a67;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:bold;transition:width .25s,height .25s,font-size .25s}
 .member-info h3{margin:0 0 4px 0;font-size:1.15rem;transition:font-size .25s}
@@ -98,23 +85,37 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 .wish-box{background:rgba(255,255,255,.05);padding:12px;border-radius:10px;font-size:.92rem;line-height:1.4;color:#e0e6ed;font-style:italic;margin-top:auto;transition:font-size .25s,padding .25s,line-height .25s}
 #loading{color:#ffd166;font-size:1.1rem;margin:20px 0}
 #last-update{font-size:.8rem;color:#a9bcd0;margin-top:10px}
-
-/* --- SVG-СЛОЙ ПИКСЕЛЬ-АРТА --- */
 .pixel-art-svg {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  z-index: 12;
-  pointer-events: none;
-  display: none;
-  opacity: 0;
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 12; pointer-events: none; display: none; opacity: 0;
   transition: opacity 0.4s ease;
 }
 .pixel-art-svg.active { display: block; opacity: 1; }
-
 @keyframes pxBlink {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
+}
+/* Анимации для лампочки: зажигание изнутри и лучи */
+@keyframes bulbGlow {
+  0%   { opacity: 0.1; filter: brightness(0.5); }
+  30%  { opacity: 1; filter: brightness(2.2); }
+  100% { opacity: 1; filter: brightness(1.3); }
+}
+@keyframes bulbRay {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.9; filter: brightness(2); }
+}
+@keyframes pageFlip {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-1px) scaleY(0.85); }
+}
+/* Вращение клевера */
+@keyframes spinY {
+  0% { transform: scaleX(1); }
+  25% { transform: scaleX(0.4); }
+  50% { transform: scaleX(-1); }
+  75% { transform: scaleX(-0.4); }
+  100% { transform: scaleX(1); }
 }
 </style>
 </head>
@@ -177,7 +178,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v28";
+var CACHE_KEY = "garland_data_v29";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -285,7 +286,7 @@ function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 /* ============================================================
-   ФИГУРЫ: основной путь + доп. цвет + доп. путь + тип анимации
+   ФИГУРЫ
    ============================================================ */
 var SHAPES = {
   heart: {
@@ -294,36 +295,34 @@ var SHAPES = {
     anim: "heart"
   },
   bulb: {
-    // Стекло лампочки
-    path: "M 50 6 C 34 6, 26 22, 26 38 C 26 52, 36 60, 40 68 L 60 68 C 64 60, 74 52, 74 38 C 74 22, 66 6, 50 6 Z",
-    extraColor: "#9e9e9e", // серый цоколь
+    // Стекло лампочки (груша)
+    path: "M 50 8 C 36 8, 28 22, 28 38 C 28 52, 38 60, 42 68 L 58 68 C 62 60, 72 52, 72 38 C 72 22, 64 8, 50 8 Z",
+    extraColor: "#9e9e9e",
     extraPath: "M 42 68 L 58 68 L 58 88 L 42 88 Z M 42 78 L 58 78",
-    anim: "down"
+    anim: "bulb",
+    special: "bulb"
   },
   diamond: {
-    // Бриллиант
     path: "M 50 6 L 82 36 L 50 94 L 18 36 Z M 18 36 L 82 36 M 50 6 L 38 36 L 50 94 L 62 36 L 50 6",
     extraColor: "#ffffff",
     anim: "radial"
   },
   snowflake: {
-    // Сложная снежинка: 6 лучей + боковые веточки
-    path: "M 50 5 L 50 95 M 6 50 L 94 50 M 17 17 L 83 83 M 83 17 L 17 83 M 30 30 L 30 22 M 30 30 L 22 30 M 70 30 L 70 22 M 70 30 L 78 30 M 30 70 L 30 78 M 30 70 L 22 70 M 70 70 L 70 78 M 70 70 L 78 70",
+    path: "M 50 4 L 50 96 M 5 50 L 95 50 M 18 18 L 82 82 M 82 18 L 18 82 M 30 30 L 30 20 M 30 30 L 20 30 M 70 30 L 70 20 M 70 30 L 80 30 M 30 70 L 30 80 M 30 70 L 20 70 M 70 70 L 70 80 M 70 70 L 80 70 M 40 40 L 34 34 M 60 40 L 66 34 M 40 60 L 34 66 M 60 60 L 66 66",
     extraColor: "#ffffff",
     anim: "clock"
   },
   text: {
-    // Бегущая строка «С НОВЫМ ГОДОМ!» — отдельный режим (рисуется буквами)
-    path: "M 0 40 L 100 40 L 100 60 L 0 60 Z", // рамка — не используется для точек
+    path: "M 0 40 L 100 40 L 100 60 L 0 60 Z",
     extraColor: null,
     anim: "text",
     isText: true
   },
   flamingo: {
-    // Фламинго в полный рост на одной ноге
-    path: "M 48 6 C 40 6, 36 14, 38 22 L 30 32 L 28 55 L 34 78 L 32 92 M 34 78 L 42 78 L 42 92 M 46 50 L 60 46 L 64 34 L 58 28 L 50 32 Z M 58 8 L 64 4 L 66 12",
+    // Фламинго в полный рост на одной ноге: тело, длинная шея, клюв, одна нога, вторая подогнута
+    path: "M 40 6 C 32 6, 28 14, 30 22 L 20 30 L 16 44 L 22 56 L 40 58 L 52 54 L 56 42 L 52 30 L 46 22 C 48 14, 44 6, 40 6 Z M 40 58 L 40 80 L 36 92 L 44 92 L 42 80 M 44 58 L 48 70 M 30 30 L 22 32 M 48 22 L 52 16",
     extraColor: "#000000",
-    extraPath: "M 45 10 A 2.5 2.5 0 1 1 44.9 10",
+    extraPath: "M 38 12 A 2.5 2.5 0 1 1 37.9 12",
     anim: "up"
   },
   tea: {
@@ -333,31 +332,29 @@ var SHAPES = {
     extraPath: "M 38 30 C 36 24, 42 20, 40 14 M 50 30 C 48 24, 54 20, 52 14 M 62 30 C 60 24, 66 20, 64 14",
     anim: "up"
   },
-  flower: {
-    // Цветок с 8 лепестками + стебель + листья
-    path: "M 50 50 C 38 40, 20 42, 22 30 C 24 18, 38 20, 50 50 M 50 50 C 62 40, 80 42, 78 30 C 76 18, 62 20, 50 50 M 50 50 C 40 38, 42 20, 30 22 C 18 24, 20 38, 50 50 M 50 50 C 60 38, 58 20, 70 22 C 82 24, 80 38, 50 50 M 50 50 C 38 60, 40 78, 30 76 C 20 74, 22 60, 50 50 M 50 50 C 62 60, 60 78, 70 76 C 80 74, 78 60, 50 50 M 50 50 C 50 36, 40 26, 50 22 C 60 26, 50 36, 50 50",
+  tulip: {
+    // Бутон тюльпана + стебель + листья
+    path: "M 50 6 C 44 6, 38 12, 38 22 C 38 32, 46 36, 50 36 C 54 36, 62 32, 62 22 C 62 12, 56 6, 50 6 Z",
     extraColor: "#228b22",
-    extraPath: "M 50 56 L 50 92 M 50 68 L 38 60 M 50 80 L 62 72",
+    extraPath: "M 50 36 L 50 92 M 50 60 C 34 54, 28 40, 28 40 C 30 56, 42 64, 50 64 M 50 60 C 66 54, 72 40, 72 40 C 70 56, 58 64, 50 64",
     anim: "clock"
   },
   snowman: {
-    // Снеговик: 3 шара + ведро на голове + морковка на голове
-    path: "M 50 18 A 14 14 0 1 1 49.9 18 Z M 50 46 A 20 20 0 1 1 49.9 46 Z M 50 82 A 22 22 0 1 1 49.9 82 Z",
+    // Снеговик: 3 шара, морковка смещена вбок на голове
+    path: "M 50 16 A 14 14 0 1 1 49.9 16 Z M 50 46 A 20 20 0 1 1 49.9 46 Z M 50 82 A 22 22 0 1 1 49.9 82 Z",
     extraColor: "#ffa500",
-    extraPath: "M 44 14 L 34 16 L 44 20 Z", // морковка на голове
-    extraColor2: "#555555",
-    extraPath2: "M 40 6 L 60 6 L 64 18 L 36 18 Z M 36 18 L 64 18", // ведро
+    extraPath: "M 44 14 L 34 14 L 44 20 Z", // морковка смотрит влево, смещена
     anim: "down"
   },
-  bottle: {
-    // Бутылка оливкового масла
-    path: "M 40 8 L 60 8 L 60 22 L 72 34 L 72 92 L 28 92 L 28 34 L 40 22 Z M 40 8 L 40 18 M 60 8 L 60 18 M 28 46 L 72 46",
-    extraColor: "#228b22",
-    extraPath: "M 40 56 L 60 66 M 40 70 L 60 60",
-    anim: "down"
+  book: {
+    // Книга (вид сбоку): толстая обложка, листы волной
+    path: "M 10 40 L 90 40 L 90 90 L 10 90 Z M 10 40 L 10 96 M 90 40 L 90 96 M 16 50 L 84 50 M 16 58 L 84 58 M 16 66 L 84 66 M 16 74 L 84 74 M 16 82 L 84 82",
+    extraColor: "#8B4513",
+    extraPath: "M 10 40 L 90 40",
+    anim: "book",
+    special: "book"
   },
   crown: {
-    // Корона + разноцветные кристаллы
     path: "M 12 78 L 12 32 L 28 52 L 50 20 L 72 52 L 88 32 L 88 78 Z M 12 78 L 88 78",
     extraColor: "#ff0000",
     extraPath: "M 50 40 A 3 3 0 1 1 49.9 40 M 25 66 A 3 3 0 1 1 24.9 66 M 75 66 A 3 3 0 1 1 74.9 66",
@@ -365,11 +362,20 @@ var SHAPES = {
     extraPath2: "M 38 58 A 2.5 2.5 0 1 1 37.9 58 M 62 58 A 2.5 2.5 0 1 1 61.9 58",
     anim: "rays"
   },
-  tree: {
-    path: "M 50 6 L 78 42 L 68 42 L 86 68 L 74 68 L 92 94 L 8 94 L 26 68 L 14 68 L 32 42 L 22 42 Z",
-    extraColor: "#ffd700",
-    extraPath: "M 50 5 L 55 15 L 45 15 Z",
-    anim: "up"
+  clover: {
+    // Четырёхлистный клевер (вращается вокруг вертикальной оси)
+    path: "M 50 50 C 35 35, 20 50, 35 65 C 20 80, 35 95, 50 80 C 65 95, 80 80, 65 65 C 80 50, 65 35, 50 50 Z",
+    extraColor: "#228b22",
+    extraPath: "M 50 50 L 50 98",
+    anim: "spin",
+    special: "clover"
+  },
+  orange: {
+    // Апельсин + листик
+    path: "M 50 12 A 38 38 0 1 1 49.9 12 Z",
+    extraColor: "#228b22",
+    extraPath: "M 50 14 L 62 8 L 58 18 Z",
+    anim: "radial"
   }
 };
 
@@ -382,11 +388,11 @@ var colorTemplates = {
   "#ff69b4": "flamingo",
   "#ffa500": "orange",
   "#00ff00": "tea",
-  "#e6e6fa": "flower",
+  "#e6e6fa": "tulip",
   "#ffffff": "snowman",
-  "#808000": "bottle",
+  "#808000": "book",
   "#ffd700": "crown",
-  "#228b22": "tree"
+  "#228b22": "clover"
 };
 
 function getPointsAlongPath(pathD, step) {
@@ -449,20 +455,17 @@ function computeDelay(anim, p) {
 }
 
 var ANIM_DURATION = {
-  heart: 1.4, down: 1.8, up: 1.8, radial: 1.8, clock: 2.5, rays: 1.8
+  heart: 1.4, down: 1.8, up: 1.8, radial: 1.8, clock: 2.5, rays: 1.8, bulb: 2.5, book: 2.2, spin: 2.4
 };
 
 function buildPixelArt(templateName, memberColor) {
   var svgEl = document.getElementById("pixel-art-svg");
   svgEl.innerHTML = "";
   svgEl.classList.remove("active");
-
   var shape = SHAPES[templateName];
   if (!shape) return;
-
   var svgNS = "http://www.w3.org/2000/svg";
 
-  // Особый режим — текст
   if (shape.isText) {
     buildTextArt(memberColor, svgNS, svgEl);
     return;
@@ -470,6 +473,20 @@ function buildPixelArt(templateName, memberColor) {
 
   var group = document.createElementNS(svgNS, "g");
   svgEl.appendChild(group);
+
+  // Особые эффекты
+  if (shape.special === "bulb") {
+    buildBulbArt(shape, memberColor, svgNS, svgEl);
+    return;
+  }
+  if (shape.special === "clover") {
+    buildCloverArt(shape, memberColor, svgNS, svgEl);
+    return;
+  }
+  if (shape.special === "book") {
+    buildBookArt(shape, memberColor, svgNS, svgEl);
+    return;
+  }
 
   var contour = getPointsAlongPath(shape.path, 1.5);
   var fill = getFilledPoints(shape.path, 3.5);
@@ -503,7 +520,6 @@ function buildPixelArt(templateName, memberColor) {
     circle.setAttribute("cy", p.y);
     circle.setAttribute("r", 1.0);
     circle.setAttribute("fill", memberColor);
-    circle.setAttribute("opacity", "1");
     circle.style.filter = "drop-shadow(0 0 2px " + memberColor + ")";
     var phase = computeDelay(anim, p);
     circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
@@ -521,7 +537,6 @@ function buildPixelArt(templateName, memberColor) {
       circle.setAttribute("fill", shape.extraColor);
       circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor + ")";
       circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
-      circle.style.animationDelay = "0s";
       group.appendChild(circle);
     });
   }
@@ -535,10 +550,217 @@ function buildPixelArt(templateName, memberColor) {
       circle.setAttribute("fill", shape.extraColor2);
       circle.style.filter = "drop-shadow(0 0 2px " + shape.extraColor2 + ")";
       circle.style.animation = "pxBlink " + dur + "s infinite ease-in-out";
-      circle.style.animationDelay = "0s";
       group.appendChild(circle);
     });
   }
+
+  svgEl.classList.add("active");
+}
+
+/* --- ЛАМПОЧКА: зажигание изнутри + лучи --- */
+function buildBulbArt(shape, memberColor, svgNS, svgEl) {
+  var group = document.createElementNS(svgNS, "g");
+  svgEl.appendChild(group);
+
+  // Стекло — точки, которые «зажигаются» изнутри наружу
+  var contour = getPointsAlongPath(shape.path, 1.5);
+  var fill = getFilledPoints(shape.path, 3.5);
+  var allPts = contour.concat(fill);
+
+  var filtered = [];
+  for (var i = 0; i < allPts.length; i++) {
+    var p = allPts[i];
+    var tooClose = false;
+    for (var j = 0; j < filtered.length; j++) {
+      var dx = p.x - filtered[j].x;
+      var dy = p.y - filtered[j].y;
+      if (dx * dx + dy * dy < 2.2 * 2.2) { tooClose = true; break; }
+    }
+    if (!tooClose) filtered.push(p);
+  }
+
+  // Центр для расчёта «зажигания изнутри»
+  var cx = 50, cy = 40;
+  filtered.forEach(function(p) {
+    var d = Math.sqrt((p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy));
+    var phase = Math.min(1, d / 30);
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.0);
+    circle.setAttribute("fill", memberColor);
+    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
+    circle.style.animation = "bulbGlow 2.5s infinite ease-in-out";
+    circle.style.animationDelay = (-phase * 2.5) + "s";
+    group.appendChild(circle);
+  });
+
+  // Цоколь (серый)
+  var basePts = getPointsAlongPath(shape.extraPath, 1.5);
+  basePts.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.0);
+    circle.setAttribute("fill", "#9e9e9e");
+    circle.style.filter = "drop-shadow(0 0 2px #9e9e9e)";
+    group.appendChild(circle);
+  });
+
+  // Лучи света (появляются после зажигания)
+  var rayGroup = document.createElementNS(svgNS, "g");
+  svgEl.appendChild(rayGroup);
+  for (var i = 0; i < 8; i++) {
+    var angle = (i / 8) * Math.PI * 2;
+    for (var t = 1; t <= 3; t++) {
+      var r = 28 + t * 4;
+      var rx = cx + Math.cos(angle) * r;
+      var ry = cy + Math.sin(angle) * r;
+      if (rx < 2 || rx > 98 || ry < 2 || ry > 98) continue;
+      var c = document.createElementNS(svgNS, "circle");
+      c.setAttribute("cx", rx);
+      c.setAttribute("cy", ry);
+      c.setAttribute("r", 0.8);
+      c.setAttribute("fill", memberColor);
+      c.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
+      c.style.animation = "bulbRay 2.5s infinite ease-in-out";
+      c.style.animationDelay = (i / 8 * 2.5) + "s";
+      rayGroup.appendChild(c);
+    }
+  }
+
+  svgEl.classList.add("active");
+}
+
+/* --- КЛЕВЕР: вращается вокруг вертикальной оси (scaleX) --- */
+function buildCloverArt(shape, memberColor, svgNS, svgEl) {
+  var group = document.createElementNS(svgNS, "g");
+  // Точка вращения — центр клевера
+  group.style.transformOrigin = "50px 55px";
+  group.style.animation = "spinY 2.8s infinite ease-in-out";
+  svgEl.appendChild(group);
+
+  var contour = getPointsAlongPath(shape.path, 1.5);
+  var fill = getFilledPoints(shape.path, 3.5);
+  var allPts = contour.concat(fill);
+
+  var filtered = [];
+  for (var i = 0; i < allPts.length; i++) {
+    var p = allPts[i];
+    var tooClose = false;
+    for (var j = 0; j < filtered.length; j++) {
+      var dx = p.x - filtered[j].x;
+      var dy = p.y - filtered[j].y;
+      if (dx * dx + dy * dy < 2.0 * 2.0) { tooClose = true; break; }
+    }
+    if (!tooClose) filtered.push(p);
+  }
+
+  filtered.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.0);
+    circle.setAttribute("fill", memberColor);
+    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
+    circle.style.animation = "pxBlink 1.8s infinite ease-in-out";
+    circle.style.animationDelay = "0s";
+    group.appendChild(circle);
+  });
+
+  // Стебель
+  var stem = getPointsAlongPath(shape.extraPath, 1.5);
+  stem.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.0);
+    circle.setAttribute("fill", "#228b22");
+    circle.style.filter = "drop-shadow(0 0 2px #228b22)";
+    group.appendChild(circle);
+  });
+
+  svgEl.classList.add("active");
+}
+
+/* --- КНИГА: вид сбоку, толстая обложка, листы, перелистывание --- */
+function buildBookArt(shape, memberColor, svgNS, svgEl) {
+  var group = document.createElementNS(svgNS, "g");
+  svgEl.appendChild(group);
+
+  // Обложка: верхняя и нижняя толстые линии
+  var coverTop = getPointsAlongPath("M 10 40 L 90 40", 1.3);
+  coverTop.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.3);
+    circle.setAttribute("fill", memberColor);
+    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
+    group.appendChild(circle);
+  });
+
+  var coverBottom = getPointsAlongPath("M 10 96 L 90 96", 1.3);
+  coverBottom.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.3);
+    circle.setAttribute("fill", memberColor);
+    circle.style.filter = "drop-shadow(0 0 3px " + memberColor + ")";
+    group.appendChild(circle);
+  });
+
+  // Корешок (слева)
+  var spine = getPointsAlongPath("M 10 40 L 10 96", 1.3);
+  spine.forEach(function(p) {
+    var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", p.x);
+    circle.setAttribute("cy", p.y);
+    circle.setAttribute("r", 1.3);
+    circle.setAttribute("fill", memberColor);
+    group.appendChild(circle);
+  });
+
+  // Листы: волны (несколько параллельных дуг)
+  for (var w = 0; w < 5; w++) {
+    var baseY = 50 + w * 9;
+    var wavePath = "M 16 " + baseY + " Q 30 " + (baseY - 4) + " 50 " + baseY + " Q 70 " + (baseY + 4) + " 84 " + baseY;
+    var wavePts = getPointsAlongPath(wavePath, 2.0);
+    wavePts.forEach(function(p) {
+      var circle = document.createElementNS(svgNS, "circle");
+      circle.setAttribute("cx", p.x);
+      circle.setAttribute("cy", p.y);
+      circle.setAttribute("r", 0.7);
+      circle.setAttribute("fill", memberColor);
+      circle.setAttribute("opacity", "0.7");
+      circle.style.animation = "pxBlink 2s infinite ease-in-out";
+      circle.style.animationDelay = (-w * 0.15) + "s";
+      group.appendChild(circle);
+    });
+  }
+
+  // Перелистывающаяся страница (одна, бегущая слева направо)
+  var flipGroup = document.createElementNS(svgNS, "g");
+  svgEl.appendChild(flipGroup);
+  var pagePts = [];
+  for (var yy = 50; yy <= 82; yy += 4) {
+    pagePts.push({ x: 50, y: yy });
+  }
+  var flipCircle = document.createElementNS(svgNS, "circle");
+  flipCircle.setAttribute("cy", 66);
+  flipCircle.setAttribute("r", 1.2);
+  flipCircle.setAttribute("fill", memberColor);
+  flipCircle.style.filter = "drop-shadow(0 0 4px " + memberColor + ")";
+  flipGroup.appendChild(flipCircle);
+  // Анимация перелистывания через CSS-ключи (используем JS-анимацию через requestAnimationFrame)
+  var flipAnim = document.createElementNS(svgNS, "animate");
+  flipAnim.setAttribute("attributeName", "cx");
+  flipAnim.setAttribute("from", "16");
+  flipAnim.setAttribute("to", "84");
+  flipAnim.setAttribute("dur", "1.5s");
+  flipAnim.setAttribute("repeatCount", "indefinite");
+  flipCircle.appendChild(flipAnim);
 
   svgEl.classList.add("active");
 }
@@ -549,14 +771,13 @@ function buildTextArt(memberColor, svgNS, svgEl) {
   var group = document.createElementNS(svgNS, "g");
   svgEl.appendChild(group);
 
-  // Простой пиксельный шрифт (5x7) для букв
   var font = {
     "С": ["01111","10000","10000","10000","10000","10000","01111"],
     " ": ["00000","00000","00000","00000","00000","00000","00000"],
     "Н": ["10001","10001","10001","11111","10001","10001","10001"],
     "О": ["01110","10001","10001","10001","10001","10001","01110"],
     "В": ["11110","10001","10001","11110","10001","10001","11110"],
-    "Ы": ["10001","10001","10001","11111","10001","10001","10001"],
+    "Ы": ["10001","10001","10001","10001","10001","10001","10001"], // исправлено: Ы = две вертикали
     "М": ["10001","11011","10101","10001","10001","10001","10001"],
     "Г": ["11111","10000","10000","10000","10000","10000","10000"],
     "Д": ["00110","01010","01010","01010","01010","11111","10001"],
@@ -579,15 +800,13 @@ function buildTextArt(memberColor, svgNS, svgEl) {
         if (glyph[r][c] === '1') {
           allPixels.push({
             x: startX + ci * charSpacing + c * pixelSize,
-            y: startY + r * pixelSize,
-            charIndex: ci
+            y: startY + r * pixelSize
           });
         }
       }
     }
   }
 
-  // Ограничиваем — берём шаг, чтобы было ~200-300 точек
   var step = Math.max(1, Math.ceil(allPixels.length / 260));
   var chosen = [];
   for (var i = 0; i < allPixels.length; i += step) chosen.push(allPixels[i]);
@@ -599,7 +818,6 @@ function buildTextArt(memberColor, svgNS, svgEl) {
     circle.setAttribute("r", 1.0);
     circle.setAttribute("fill", memberColor);
     circle.style.filter = "drop-shadow(0 0 2px " + memberColor + ")";
-    // Бегущая строка: задержка зависит от позиции по X
     var phase = (p.x / 100);
     circle.style.animation = "pxBlink 1.5s infinite ease-in-out";
     circle.style.animationDelay = (-phase * 1.5) + "s";
@@ -614,7 +832,6 @@ var pixelMemberIndex = 0;
 
 function showPixelArt(memberName, memberColor) {
   var templateName = colorTemplates[memberColor.toLowerCase()] || "star";
-
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
@@ -623,14 +840,11 @@ function showPixelArt(memberName, memberColor) {
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
   });
-
   setTimeout(function() {
     document.getElementById("tree-svg").classList.add("transparent");
     document.querySelectorAll(".mini-bulb").forEach(function(b){ b.classList.add("dimmed"); b.classList.remove("highlighted"); });
     document.querySelectorAll(".tree-bulb").forEach(function(b){ b.classList.add("dimmed"); b.classList.remove("highlighted"); });
-
     buildPixelArt(templateName, memberColor);
-
     if (pixelTimeout) clearTimeout(pixelTimeout);
     pixelTimeout = setTimeout(function() {
       hidePixelArt();
@@ -671,16 +885,13 @@ function highlightMember(name, el) {
     c.classList.remove("active"); c.classList.remove("expanded");
   });
   document.getElementById("tree-svg").classList.remove("transparent");
-
   if (el && el.classList.contains('member-card')) {
     el.classList.add("active", "expanded");
   } else {
     var card = findCard(name);
     if (card) card.classList.add("active", "expanded");
   }
-
   document.getElementById("tree-svg").classList.add("transparent");
-
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === name) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
@@ -713,23 +924,18 @@ function draw(data) {
   var sceneInner = document.getElementById("tree-scene-inner");
   var bg = document.getElementById("bg-garland");
   var grid = document.getElementById("team-grid");
-
   bg.innerHTML = "";
   sceneInner.querySelectorAll(".tree-bulb").forEach(function(n){ n.remove(); });
   grid.innerHTML = "";
   resetHighlight();
-
   var activeData = [];
   data.forEach(function(m) { if (m.bulbs > 0) activeData.push(m); });
-
   document.getElementById("team-count").innerText = activeData.length;
   var totalBulbs = 0;
   activeData.forEach(function(m){ totalBulbs += m.bulbs; });
   document.getElementById("total-bulbs").innerText = totalBulbs;
-
   var garlandBulbsCount = 0;
   activeData.forEach(function(m) { if (m.bulbs > 1) garlandBulbsCount += (m.bulbs - 1); });
-
   if (garlandBulbsCount > 0) {
     var allBulbsForGarland = [];
     activeData.forEach(function(m){
@@ -739,12 +945,10 @@ function draw(data) {
         }
       }
     });
-
     var H_WIRES = 23;
     var PADDING = 2;
     var SAG = 2.0;
     var SLOTS_PER_WIRE = 30;
-
     var svgNS = "http://www.w3.org/2000/svg";
     var wireSvg = document.createElementNS(svgNS, "svg");
     wireSvg.setAttribute("viewBox", "0 0 100 100");
@@ -754,13 +958,11 @@ function draw(data) {
     wireSvg.style.width = "100%"; wireSvg.style.height = "100%";
     wireSvg.style.overflow = "visible";
     bg.appendChild(wireSvg);
-
     var wires = [];
     for (var h = 0; h < H_WIRES; h++) {
       var y = PADDING + (h / (H_WIRES - 1)) * (100 - 2 * PADDING);
       var sag = SAG * (0.7 + Math.random() * 0.6);
       wires.push({ y: y, sag: sag });
-
       var p = document.createElementNS(svgNS, "path");
       p.setAttribute("d", "M " + PADDING + " " + y + " Q 50 " + (y + sag) + " " + (100 - PADDING) + " " + y);
       p.setAttribute("stroke", "rgba(255,255,255,0.10)");
@@ -769,7 +971,6 @@ function draw(data) {
       p.setAttribute("vector-effect", "non-scaling-stroke");
       wireSvg.appendChild(p);
     }
-
     var allSlots = [];
     for (var w = 0; w < H_WIRES; w++) {
       var wire = wires[w];
@@ -781,7 +982,6 @@ function draw(data) {
         allSlots.push({ x: x, y: y, color: null });
       }
     }
-
     for (var k = 0; k < allBulbsForGarland.length; k++) {
       var b = allBulbsForGarland[k];
       var seed = 0;
@@ -826,21 +1026,17 @@ function draw(data) {
       bg.appendChild(dot);
     }
   }
-
   var ranked = activeData.slice().sort(function(a,b){ return b.bulbs - a.bulbs; });
   if (ranked.length > 0) {
     var tiers;
     if (ranked.length <= 3) tiers = [ranked.slice(0,3)];
     else if (ranked.length <= 7) tiers = [ranked.slice(0,3), ranked.slice(3)];
     else tiers = [ranked.slice(0,3), ranked.slice(3,7), ranked.slice(7)];
-
     var tierY = [{min:15,max:33},{min:38,max:57},{min:62,max:84}];
     function halfWidthAt(y) { return Math.max(0.5, (y - 8) * 0.42); }
     var maxB = 1;
     activeData.forEach(function(d){ if (d.bulbs > maxB) maxB = d.bulbs; });
-
     var sceneWidth = sceneInner.clientWidth; 
-
     tiers.forEach(function(group, tierIdx) {
       if (!group.length) return;
       var yr = tierY[tierIdx] || tierY[2];
@@ -868,7 +1064,6 @@ function draw(data) {
       });
     });
   }
-
   ranked.forEach(function (m) {
     var card = document.createElement("div");
     card.className = "member-card";
@@ -896,7 +1091,6 @@ function draw(data) {
       wishHtml;
     grid.appendChild(card);
   });
-
   document.getElementById("last-update").innerText = "Обновлено: " + new Date().toLocaleTimeString("ru-RU");
   if (currentModeIndex !== 0) {
     applyMode(modes[currentModeIndex].id);
