@@ -172,7 +172,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v31";
+var CACHE_KEY = "garland_data_v32";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -435,7 +435,7 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 3. БРИЛЛИАНТ (без белого креста) ---
+  // --- 3. БРИЛЛИАНТ ---
   if (shapeName === "diamond") {
     var pts = processPoly([
       { x: 50, y: 6 }, { x: 82, y: 36 }, { x: 50, y: 94 }, { x: 18, y: 36 }
@@ -495,7 +495,8 @@ function drawShape(shapeName, memberColor, svgEl) {
       "Д": ["00110","01010","01010","01010","01010","11111","10001"],
       "!": ["00100","00100","00100","00100","00100","00000","00100"]
     };
-    var pixelSize = 1.4, charSpacing = 8, lineY = 40;
+    // УМЕНЬШЕН pixelSize до 1.0, чтобы вся строка влезла (14 символов)
+    var pixelSize = 1.0, charSpacing = 6, lineY = 42;
     var totalWidth = 0;
     for (var ci = 0; ci < text.length; ci++) {
       var ch = text[ci];
@@ -529,8 +530,8 @@ function drawShape(shapeName, memberColor, svgEl) {
         cursorX += 5 * pixelSize + pixelSize;
       }
     }
-    if (allPixels.length > 300) {
-      var step = Math.ceil(allPixels.length / 300);
+    if (allPixels.length > 320) {
+      var step = Math.ceil(allPixels.length / 320);
       var reduced = [];
       for (var i = 0; i < allPixels.length; i += step) reduced.push(allPixels[i]);
       allPixels = reduced;
@@ -541,9 +542,8 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 6. КАПКЕЙК (крупнее, но точек столько же) ---
+  // --- 6. КАПКЕЙК ---
   if (shapeName === "cupcake") {
-    // Чашечка шире и выше (было 36..64 x 62..84 → теперь 30..70 x 58..88)
     var cupPoly = [{ x: 30, y: 58 }, { x: 70, y: 58 }, { x: 65, y: 88 }, { x: 35, y: 88 }];
     var cupContour = [];
     for (var i = 0; i < cupPoly.length; i++) {
@@ -552,7 +552,6 @@ function drawShape(shapeName, memberColor, svgEl) {
     }
     var cupFill = getFilledPointsFromPolygon(cupPoly, 3.5);
     var cupPts = limit(dedupe(cupContour.concat(cupFill), 1.8), 160);
-    // Шапка шире (rx=20, ry=18, основание 58)
     var topPoly = [], topPts = [];
     for (var t = 0; t <= 180; t += 5) {
       var ang = (t / 180) * Math.PI;
@@ -561,14 +560,12 @@ function drawShape(shapeName, memberColor, svgEl) {
     }
     var topFill = getFilledPointsFromPolygon(topPoly, 3.2);
     var whitePts = limit(dedupe(topPts.concat(topFill), 1.8), 160);
-    // Вишенка (r=5, центр 50,40)
     var cherryPoly = [];
     for (var a2 = 0; a2 < 360; a2 += 30) {
       var rad = (a2 / 180) * Math.PI;
       cherryPoly.push({ x: 50 + Math.cos(rad) * 5, y: 38 + Math.sin(rad) * 5 });
     }
     var redPts = limit(dedupe(getFilledPointsFromPolygon(cherryPoly, 2.5), 1.5), 30);
-    // Хвостик
     var stem = addPointsAlongLine(50, 33, 55, 26, 2, 1.5);
     cupPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 58) / 30) * 2.0) + "s"); });
     whitePts.forEach(function(p) { addCircle(p, "#ffffff", (-((58 - p.y) / 18) * 2.0) + "s"); });
@@ -618,7 +615,7 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 8. КРУЖКА ЧАЯ (исправлена — makeSteam внутри) ---
+  // --- 8. КРУЖКА ЧАЯ ---
   if (shapeName === "tea") {
     var cupPoly = [{ x: 30, y: 50 }, { x: 70, y: 50 }, { x: 67, y: 82 }, { x: 33, y: 82 }];
     var cupContour = [];
@@ -711,7 +708,7 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 10. СНЕГОВИК (увеличен на 20%, поднят выше) ---
+  // --- 10. СНЕГОВИК ---
   if (shapeName === "snowman") {
     function makeCircle(cx, cy, R, gridSize, dedupeDist, maxPts) {
       var poly = [];
@@ -731,7 +728,6 @@ function drawShape(shapeName, memberColor, svgEl) {
       }
       return limit(dedupe(contour.concat(getFilledPointsFromPolygon(poly, gridSize)), dedupeDist), maxPts);
     }
-    // Увеличены радиусы на 20% и подняты на 8 единиц выше
     var bottomPts = makeCircle(50, 76, 21.6, 3.2, 1.8, 140);
     var middlePts = makeCircle(50, 47, 15.6, 3.0, 1.8, 95);
     var headPts = makeCircle(50, 23, 10.8, 2.8, 1.6, 55);
@@ -884,13 +880,25 @@ function drawShape(shapeName, memberColor, svgEl) {
     ballGroups.forEach(function(bg) { bg.pts.forEach(function(p) { addCircle(p, bg.color, "0s"); }); });
     return;
   }
+
+  // --- 14. FALLBACK: если фигура не распознана — рисуем звезду/круг ---
+  for (var i = 0; i < 30; i++) {
+    var ang = (i / 30) * Math.PI * 2;
+    addCircle({ x: 50 + Math.cos(ang) * 30, y: 50 + Math.sin(ang) * 30 }, memberColor, "0s");
+  }
 }
 
+/* --- ПОКАЗ ПИКСЕЛЬ-АРТА --- */
 var pixelTimeout = null;
 var pixelMemberIndex = 0;
 
 function showPixelArt(memberName, memberColor) {
-  var templateName = colorToShape[memberColor.toLowerCase()] || "star";
+  // Нормализуем цвет: убираем пробелы, приводим к нижнему регистру
+  var normalizedColor = String(memberColor || "").trim().toLowerCase();
+  if (normalizedColor.indexOf("#") !== 0) normalizedColor = "#" + normalizedColor;
+  var templateName = colorToShape[normalizedColor] || "unknown";
+  console.log("PixelArt:", memberName, memberColor, "→", templateName);
+
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
