@@ -99,7 +99,6 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 #loading{color:#ffd166;font-size:1.1rem;margin:20px 0}
 #last-update{font-size:.8rem;color:#a9bcd0;margin-top:10px}
 
-/* Пиксель-арт слой */
 .pixel-art-svg {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   z-index: 12; pointer-events: none; display: none; opacity: 0;
@@ -173,7 +172,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v30";
+var CACHE_KEY = "garland_data_v31";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -281,10 +280,9 @@ function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 /* ============================================================
-   ПИКСЕЛЬ-АРТ: ВСЕ 13 ФИГУР ИЗ БАНКА
+   ПИКСЕЛЬ-АРТ: ВСЕ 13 ФИГУР
    ============================================================ */
 
-// Утилиты
 function isPointInPolygon(px, py, poly) {
   var inside = false;
   for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -354,24 +352,6 @@ function processPoly(poly, contourStep, fillGrid, dedupeDist, maxPts) {
   return limit(dedupe(contour.concat(fill), dedupeDist), maxPts);
 }
 
-/* ==== ЦВЕТА ==== */
-var COLORS = {
-  heart: "#ff0000",
-  lightning: "#ffff00",
-  diamond: "#0000ff",
-  snowflake: "#00bfff",
-  text: "#9400d3",
-  cupcake: "#ff69b4",
-  tangerine: "#ffa500",
-  tea: "#00ff00",
-  tulip: "#e6e6fa",
-  snowman: "#ffffff",
-  branch: "#808000",
-  crown: "#ffd700",
-  tree: "#228b22"
-};
-
-// Какой цвет → какая фигура
 var colorToShape = {
   "#ff0000": "heart",
   "#ffff00": "lightning",
@@ -388,8 +368,6 @@ var colorToShape = {
   "#228b22": "tree"
 };
 
-// ==== ФУНКЦИЯ: нарисовать фигуру ====
-// Принимает имя фигуры, основной цвет (memberColor), svgEl
 function drawShape(shapeName, memberColor, svgEl) {
   var svgNS = "http://www.w3.org/2000/svg";
   var group = document.createElementNS(svgNS, "g");
@@ -457,20 +435,14 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 3. БРИЛЛИАНТ ---
+  // --- 3. БРИЛЛИАНТ (без белого креста) ---
   if (shapeName === "diamond") {
     var pts = processPoly([
       { x: 50, y: 6 }, { x: 82, y: 36 }, { x: 50, y: 94 }, { x: 18, y: 36 }
     ], 1.8, 3.0, 1.6, 180);
-    // Белые грани (доп. линии)
-    var facetPts = addPointsAlongLine(18, 36, 82, 36, 2, 2.2);
-    facetPts = facetPts.concat(addPointsAlongLine(50, 6, 50, 94, 2, 2.2));
     pts.forEach(function(p) {
       var d = Math.sqrt((p.x - 50) * (p.x - 50) + (p.y - 50) * (p.y - 50));
       addCircle(p, memberColor, (-(d / 50) * 2.0) + "s");
-    });
-    facetPts.forEach(function(p) {
-      addCircle(p, "#ffffff", "0s");
     });
     return;
   }
@@ -479,13 +451,11 @@ function drawShape(shapeName, memberColor, svgEl) {
   if (shapeName === "snowflake") {
     var cx = 50, cy = 50;
     var allPts = [];
-    // 6 лучей
     for (var i = 0; i < 6; i++) {
       var ang = (i / 6) * Math.PI * 2 - Math.PI / 2;
       var x1 = cx + Math.cos(ang) * 4, y1 = cy + Math.sin(ang) * 4;
       var x2 = cx + Math.cos(ang) * 40, y2 = cy + Math.sin(ang) * 40;
       allPts = allPts.concat(addPointsAlongLine(x1, y1, x2, y2, 2, 2.0));
-      // 2 веточки на каждом луче
       var branchPositions = [{ t: 0.45, len: 8 }, { t: 0.72, len: 6 }];
       branchPositions.forEach(function(bp) {
         var bx = cx + Math.cos(ang) * 40 * bp.t;
@@ -496,7 +466,6 @@ function drawShape(shapeName, memberColor, svgEl) {
         allPts = allPts.concat(addPointsAlongLine(bx, by, bx + Math.cos(aR) * bp.len, by + Math.sin(aR) * bp.len, 2, 2.5));
       });
     }
-    // Центральный ромб
     var crystal = [{ x: cx, y: cy - 5 }, { x: cx + 5, y: cy }, { x: cx, y: cy + 5 }, { x: cx - 5, y: cy }];
     for (var k = 0; k < crystal.length; k++) {
       var a = crystal[k], b = crystal[(k + 1) % crystal.length];
@@ -572,10 +541,10 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 6. КАПКЕЙК ---
+  // --- 6. КАПКЕЙК (крупнее, но точек столько же) ---
   if (shapeName === "cupcake") {
-    // Чашечка (розовая — memberColor)
-    var cupPoly = [{ x: 36, y: 62 }, { x: 64, y: 62 }, { x: 60, y: 84 }, { x: 40, y: 84 }];
+    // Чашечка шире и выше (было 36..64 x 62..84 → теперь 30..70 x 58..88)
+    var cupPoly = [{ x: 30, y: 58 }, { x: 70, y: 58 }, { x: 65, y: 88 }, { x: 35, y: 88 }];
     var cupContour = [];
     for (var i = 0; i < cupPoly.length; i++) {
       var a = cupPoly[i], b = cupPoly[(i + 1) % cupPoly.length];
@@ -583,28 +552,26 @@ function drawShape(shapeName, memberColor, svgEl) {
     }
     var cupFill = getFilledPointsFromPolygon(cupPoly, 3.5);
     var cupPts = limit(dedupe(cupContour.concat(cupFill), 1.8), 160);
-    // Шапка (белая)
+    // Шапка шире (rx=20, ry=18, основание 58)
     var topPoly = [], topPts = [];
     for (var t = 0; t <= 180; t += 5) {
       var ang = (t / 180) * Math.PI;
-      var px = 50 - Math.cos(ang) * 14, py = 62 - Math.sin(ang) * 16;
+      var px = 50 - Math.cos(ang) * 20, py = 58 - Math.sin(ang) * 18;
       topPoly.push({ x: px, y: py }); topPts.push({ x: px, y: py });
     }
     var topFill = getFilledPointsFromPolygon(topPoly, 3.2);
-    var whitePts = limit(dedupe(topPts.concat(topFill), 1.8), 150);
-    // Вишенка (красная)
+    var whitePts = limit(dedupe(topPts.concat(topFill), 1.8), 160);
+    // Вишенка (r=5, центр 50,40)
     var cherryPoly = [];
     for (var a2 = 0; a2 < 360; a2 += 30) {
       var rad = (a2 / 180) * Math.PI;
-      cherryPoly.push({ x: 50 + Math.cos(rad) * 4, y: 46 + Math.sin(rad) * 4 });
+      cherryPoly.push({ x: 50 + Math.cos(rad) * 5, y: 38 + Math.sin(rad) * 5 });
     }
-    var cherryFill = getFilledPointsFromPolygon(cherryPoly, 2.5);
-    var redPts = limit(dedupe(cherryFill, 1.5), 30);
-    // Хвостик (зелёный)
-    var stem = addPointsAlongLine(50, 42, 54, 36, 2, 1.5);
-    // Рисуем
-    cupPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 60) / 30) * 2.0) + "s"); });
-    whitePts.forEach(function(p) { addCircle(p, "#ffffff", (-((62 - p.y) / 16) * 2.0) + "s"); });
+    var redPts = limit(dedupe(getFilledPointsFromPolygon(cherryPoly, 2.5), 1.5), 30);
+    // Хвостик
+    var stem = addPointsAlongLine(50, 33, 55, 26, 2, 1.5);
+    cupPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 58) / 30) * 2.0) + "s"); });
+    whitePts.forEach(function(p) { addCircle(p, "#ffffff", (-((58 - p.y) / 18) * 2.0) + "s"); });
     redPts.forEach(function(p) { addCircle(p, "#ff0000", "0s"); });
     stem.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
     return;
@@ -651,7 +618,7 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 8. КРУЖКА ЧАЯ ---
+  // --- 8. КРУЖКА ЧАЯ (исправлена — makeSteam внутри) ---
   if (shapeName === "tea") {
     var cupPoly = [{ x: 30, y: 50 }, { x: 70, y: 50 }, { x: 67, y: 82 }, { x: 33, y: 82 }];
     var cupContour = [];
@@ -667,17 +634,16 @@ function drawShape(shapeName, memberColor, svgEl) {
       handlePoly.push({ x: 70 + Math.sin(ang) * 10, y: 66 - Math.cos(ang) * 10 });
     }
     var handlePts = limit(dedupe(handlePoly, 1.8), 40);
-    function makeSteam(x0, y0, amp, len) {
-      var pts = [], steps = Math.max(6, Math.floor(len / 2));
-      for (var i = 0; i <= steps; i++) {
-        var t = i / steps;
-        pts.push({ x: x0 + Math.sin(t * Math.PI * 3) * amp, y: y0 - t * len });
-      }
-      return pts;
+    var steam1 = [], steam2 = [], steam3 = [];
+    for (var t1 = 0; t1 <= 1; t1 += 0.1) {
+      steam1.push({ x: 42 + Math.sin(t1 * Math.PI * 3) * 3, y: 46 - t1 * 18 });
     }
-    var steam1 = makeSteam(42, 46, 3, 18);
-    var steam2 = makeSteam(50, 46, 3, 20);
-    var steam3 = makeSteam(58, 46, 3, 18);
+    for (var t2 = 0; t2 <= 1; t2 += 0.1) {
+      steam2.push({ x: 50 + Math.sin(t2 * Math.PI * 3) * 3, y: 46 - t2 * 20 });
+    }
+    for (var t3 = 0; t3 <= 1; t3 += 0.1) {
+      steam3.push({ x: 58 + Math.sin(t3 * Math.PI * 3) * 3, y: 46 - t3 * 18 });
+    }
     cupPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 50) / 35) * 2.0) + "s"); });
     handlePts.forEach(function(p) { addCircle(p, memberColor, "0s"); });
     steam1.concat(steam2, steam3).forEach(function(p) {
@@ -706,7 +672,6 @@ function drawShape(shapeName, memberColor, svgEl) {
     var centerPts = processPoly(centerPetal, 2.0, 3.2, 1.8, 90);
     var leftPts   = processPoly(leftPetal, 2.0, 3.2, 1.8, 80);
     var rightPts  = processPoly(rightPetal, 2.0, 3.2, 1.8, 80);
-    // Цветоложе
     var calyxPoly = [{ x: 44, y: 70 }, { x: 56, y: 70 }, { x: 52, y: 78 }, { x: 48, y: 78 }];
     var calyxContour = [];
     for (var i = 0; i < calyxPoly.length; i++) {
@@ -746,7 +711,7 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 10. СНЕГОВИК ---
+  // --- 10. СНЕГОВИК (увеличен на 20%, поднят выше) ---
   if (shapeName === "snowman") {
     function makeCircle(cx, cy, R, gridSize, dedupeDist, maxPts) {
       var poly = [];
@@ -766,22 +731,23 @@ function drawShape(shapeName, memberColor, svgEl) {
       }
       return limit(dedupe(contour.concat(getFilledPointsFromPolygon(poly, gridSize)), dedupeDist), maxPts);
     }
-    var bottomPts = makeCircle(50, 80, 18, 3.2, 1.8, 120);
-    var middlePts = makeCircle(50, 56, 13, 3.0, 1.8, 80);
-    var headPts = makeCircle(50, 36, 9, 2.8, 1.6, 45);
-    var carrotPts = makeTriangle({ x: 52, y: 33 }, { x: 54, y: 39 }, { x: 68, y: 35 }, 2.5, 1.5, 20);
-    var eyePts = [{ x: 46, y: 34 }, { x: 54, y: 34 }];
-    var buttonPts = [{ x: 50, y: 52 }, { x: 50, y: 58 }, { x: 50, y: 72 }];
-    headPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 27) / 18) * 2.0) + "s"); });
-    middlePts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 43) / 26) * 2.0) + "s"); });
-    bottomPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 62) / 36) * 2.0) + "s"); });
+    // Увеличены радиусы на 20% и подняты на 8 единиц выше
+    var bottomPts = makeCircle(50, 76, 21.6, 3.2, 1.8, 140);
+    var middlePts = makeCircle(50, 47, 15.6, 3.0, 1.8, 95);
+    var headPts = makeCircle(50, 23, 10.8, 2.8, 1.6, 55);
+    var carrotPts = makeTriangle({ x: 53, y: 20 }, { x: 56, y: 27 }, { x: 73, y: 22 }, 2.5, 1.5, 20);
+    var eyePts = [{ x: 45, y: 21 }, { x: 55, y: 21 }];
+    var buttonPts = [{ x: 50, y: 41 }, { x: 50, y: 48 }, { x: 50, y: 66 }];
+    headPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 12) / 22) * 2.0) + "s"); });
+    middlePts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 31) / 31) * 2.0) + "s"); });
+    bottomPts.forEach(function(p) { addCircle(p, memberColor, (-((p.y - 54) / 43) * 2.0) + "s"); });
     carrotPts.forEach(function(p) { addCircle(p, "#ff6600", "0s"); });
     eyePts.forEach(function(p) { addCircle(p, "#000000", "0s"); });
     buttonPts.forEach(function(p) { addCircle(p, "#000000", "0s"); });
     return;
   }
 
-  // --- 11. ВЕТВЬ С ПАРНЫМИ ЛИСТОЧКАМИ ---
+  // --- 11. ВЕТВЬ ---
   if (shapeName === "branch") {
     var P0 = { x: 15, y: 85 }, P1 = { x: 60, y: 70 }, P2 = { x: 85, y: 20 };
     function bezierPoint(t) {
@@ -920,13 +886,11 @@ function drawShape(shapeName, memberColor, svgEl) {
   }
 }
 
-/* --- ПОКАЗ ПИКСЕЛЬ-АРТА --- */
 var pixelTimeout = null;
 var pixelMemberIndex = 0;
 
 function showPixelArt(memberName, memberColor) {
   var templateName = colorToShape[memberColor.toLowerCase()] || "star";
-  
   document.querySelectorAll(".mini-bulb").forEach(function(b){
     if (b.dataset.owner === memberName) { b.classList.remove("dimmed"); b.classList.add("highlighted"); }
     else { b.classList.add("dimmed"); b.classList.remove("highlighted"); }
@@ -973,7 +937,6 @@ function cyclePixelArt() {
   showPixelArt(member.name, member.color);
 }
 
-/* --- ПОДСВЕТКА --- */
 var currentData = [];
 
 function highlightMember(name, el) {
