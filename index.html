@@ -111,6 +111,11 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
   45% { opacity: 1; filter: brightness(2.4); }
   60% { opacity: 0.4; filter: brightness(1.2); }
 }
+@keyframes flowOrange {
+  0%, 100% { opacity: 0.2; filter: brightness(0.7); }
+  45% { opacity: 1; filter: brightness(1.6); }
+  60% { opacity: 0.5; filter: brightness(1.15); }
+}
 </style>
 </head>
 <body>
@@ -172,7 +177,7 @@ h1{font-size:2.2rem;margin-bottom:5px;color:#ffd166;text-shadow:0 0 15px rgba(25
 
 <script>
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfp0jmMKiuE_XFKHdUrxG1N7USmCxr4B5B7nAFdAHF7H0FK6K-mixB0tr59PvaSrJ2q8oAH9KhwxsF/pub?gid=6257065&single=true&output=csv";
-var CACHE_KEY = "garland_data_v32";
+var CACHE_KEY = "garland_data_v34";
 
 // --- ТАЙМЕР ---
 var countDownDate = new Date("Dec 27, 2026 23:59:59").getTime();
@@ -256,7 +261,7 @@ function parseCSV(text) {
 
 async function fetchSheetText() {
   var enc = encodeURIComponent(SHEET_URL);
-  var sources = [ SHEET_URL, "https://api.allorigins.win/raw?url=" + enc, "https://api.codetabs.com/v1/proxy?quest=" + enc ];
+  var sources = [ SHEET_URL, "https://api.codetabs.com/v1/proxy?quest=" + enc ];
   function tryFetch(url) {
     return new Promise(function(resolve, reject) {
       var ctrl = new AbortController();
@@ -280,7 +285,7 @@ function saveCache(data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(
 function loadCache() { try { var s = localStorage.getItem(CACHE_KEY); return s ? JSON.parse(s) : null; } catch(e) { return null; } }
 
 /* ============================================================
-   ПИКСЕЛЬ-АРТ: ВСЕ 13 ФИГУР
+   ПИКСЕЛЬ-АРТ: ВСЕ 13 ФИГУР + привязка по имени
    ============================================================ */
 
 function isPointInPolygon(px, py, poly) {
@@ -352,14 +357,34 @@ function processPoly(poly, contourStep, fillGrid, dedupeDist, maxPts) {
   return limit(dedupe(contour.concat(fill), dedupeDist), maxPts);
 }
 
+// Привязка ПО ИМЕНИ (надёжнее, чем по цвету)
+var nameToShape = {
+  "киршина": "heart",
+  "киршин": "lightning",
+  "булышева": "star",
+  "хохлова": "snowflake",
+  "модянов": "text",
+  "осипова": "cupcake",
+  "препелица": "tangerine",
+  "фролова": "tea",
+  "шипицына": "tulip",
+  "ивлев": "snowman",
+  "щебенев": "branch",
+  "полякова": "crown",
+  "охотников": "tree"
+};
+
+// Привязка по цвету (fallback)
 var colorToShape = {
   "#ff0000": "heart",
   "#ffff00": "lightning",
-  "#0000ff": "diamond",
+  "#0000ff": "star",
   "#00bfff": "snowflake",
   "#9400d3": "text",
   "#ff69b4": "cupcake",
   "#ffa500": "tangerine",
+  "#ff5500": "tangerine",
+  "#8ac926": "tea",
   "#00ff00": "tea",
   "#e6e6fa": "tulip",
   "#ffffff": "snowman",
@@ -368,19 +393,28 @@ var colorToShape = {
   "#228b22": "tree"
 };
 
+function normalizePhotoPath(p) {
+  if (!p) return "";
+  p = String(p).trim();
+  if (p.indexOf("http://") === 0 || p.indexOf("https://") === 0) return p;
+  if (p.indexOf("images/") === 0) return p;
+  if (p.indexOf("/") === 0) return "images" + p;
+  return "images/" + p;
+}
+
 function drawShape(shapeName, memberColor, svgEl) {
   var svgNS = "http://www.w3.org/2000/svg";
   var group = document.createElementNS(svgNS, "g");
   svgEl.appendChild(group);
 
-  function addCircle(p, color, delay) {
+  function addCircle(p, color, delay, orangeAnim) {
     var c = document.createElementNS(svgNS, "circle");
     c.setAttribute("cx", p.x);
     c.setAttribute("cy", p.y);
     c.setAttribute("r", 1.0);
     c.setAttribute("fill", color);
     c.style.filter = "drop-shadow(0 0 2px " + color + ")";
-    c.style.animation = "flow 2s infinite ease-in-out";
+    c.style.animation = (orangeAnim ? "flowOrange 2s infinite ease-in-out" : "flow 2s infinite ease-in-out");
     c.style.animationDelay = delay;
     group.appendChild(c);
   }
@@ -435,14 +469,36 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 3. БРИЛЛИАНТ ---
-  if (shapeName === "diamond") {
-    var pts = processPoly([
-      { x: 50, y: 6 }, { x: 82, y: 36 }, { x: 50, y: 94 }, { x: 18, y: 36 }
-    ], 1.8, 3.0, 1.6, 180);
-    pts.forEach(function(p) {
-      var d = Math.sqrt((p.x - 50) * (p.x - 50) + (p.y - 50) * (p.y - 50));
-      addCircle(p, memberColor, (-(d / 50) * 2.0) + "s");
+  // --- 3. ЗВЕЗДА (двухцветная: синий + золотой) ---
+  if (shapeName === "star") {
+    var cx = 50, cy = 50;
+    var outerR = 42, innerR = 17;
+    var starPoly = [];
+    var points = 5;
+    for (var i = 0; i < points * 2; i++) {
+      var ang = (i / (points * 2)) * Math.PI * 2 - Math.PI / 2;
+      var r = (i % 2 === 0) ? outerR : innerR;
+      starPoly.push({ x: cx + Math.cos(ang) * r, y: cy + Math.sin(ang) * r });
+    }
+    var contour = [];
+    for (var k = 0; k < starPoly.length; k++) {
+      var a = starPoly[k], b = starPoly[(k + 1) % starPoly.length];
+      contour = contour.concat(addPointsAlongLine(a.x, a.y, b.x, b.y, 2, 1.8));
+    }
+    contour = dedupe(contour, 1.6);
+    var fill = getFilledPointsFromPolygon(starPoly, 3.0);
+    var allPts = limit(dedupe(contour.concat(fill), 1.6), 260);
+
+    var COLOR_A = memberColor;        // синий (Булышева)
+    var COLOR_B = "#FFD700";          // золотой (перелив)
+
+    allPts.forEach(function(p) {
+      var d = Math.sqrt((p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy));
+      var ang = Math.atan2(p.y - cy, p.x - cx);
+      var phase = ((ang + Math.PI) / (2 * Math.PI) + d / outerR) / 2;
+      var useA = (Math.floor(phase * 10) % 2 === 0);
+      var baseColor = useA ? COLOR_A : COLOR_B;
+      addCircle(p, baseColor, (-phase * 2.0) + "s");
     });
     return;
   }
@@ -495,7 +551,6 @@ function drawShape(shapeName, memberColor, svgEl) {
       "Д": ["00110","01010","01010","01010","01010","11111","10001"],
       "!": ["00100","00100","00100","00100","00100","00000","00100"]
     };
-    // УМЕНЬШЕН pixelSize до 1.0, чтобы вся строка влезла (14 символов)
     var pixelSize = 1.0, charSpacing = 6, lineY = 42;
     var totalWidth = 0;
     for (var ci = 0; ci < text.length; ci++) {
@@ -574,8 +629,9 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 7. МАНДАРИН ---
+  // --- 7. МАНДАРИН (оранжево-красный #FF5500, короткая веточка) ---
   if (shapeName === "tangerine") {
+    var TANGERINE_ORANGE = "#FF5500";  // фиксированный оранжево-красный (чтобы не уходил в жёлтый)
     var cx = 50, cy = 58, R = 26;
     var poly = [];
     for (var a = 0; a < 360; a += 5) {
@@ -584,7 +640,8 @@ function drawShape(shapeName, memberColor, svgEl) {
     }
     var fill = getFilledPointsFromPolygon(poly, 3.2);
     var mandarinPts = limit(dedupe(poly.concat(fill), 1.8), 200);
-    var stemPts = addPointsAlongLine(50, 32, 50, 22, 2, 1.2);
+    // КОРОТКАЯ ВЕТОЧКА: длина 5 (было 10)
+    var stemPts = addPointsAlongLine(50, 30, 50, 25, 2, 1.2);
     function makeLeaf(x1, y1, x2, y2, bulge) {
       var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       var dx = x2 - x1, dy = y2 - y1;
@@ -601,13 +658,13 @@ function drawShape(shapeName, memberColor, svgEl) {
       }
       return pp;
     }
-    var leafBigPoly = makeLeaf(50, 22, 70, 10, 5);
+    var leafBigPoly = makeLeaf(50, 25, 70, 13, 5);
     var leafBigPts = limit(dedupe(leafBigPoly.concat(getFilledPointsFromPolygon(leafBigPoly, 2.5)), 1.5), 50);
-    var leafSmallPoly = makeLeaf(50, 22, 38, 8, 3.5);
+    var leafSmallPoly = makeLeaf(50, 25, 38, 11, 3.5);
     var leafSmallPts = limit(dedupe(leafSmallPoly.concat(getFilledPointsFromPolygon(leafSmallPoly, 2.5)), 1.5), 35);
     mandarinPts.forEach(function(p) {
       var d = Math.sqrt((p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy));
-      addCircle(p, memberColor, (-(d / 30) * 2.0) + "s");
+      addCircle(p, TANGERINE_ORANGE, (-(d / 30) * 2.0) + "s", true); // flowOrange
     });
     stemPts.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
     leafBigPts.forEach(function(p) { addCircle(p, "#228b22", "0s"); });
@@ -881,7 +938,7 @@ function drawShape(shapeName, memberColor, svgEl) {
     return;
   }
 
-  // --- 14. FALLBACK: если фигура не распознана — рисуем звезду/круг ---
+  // --- FALLBACK ---
   for (var i = 0; i < 30; i++) {
     var ang = (i / 30) * Math.PI * 2;
     addCircle({ x: 50 + Math.cos(ang) * 30, y: 50 + Math.sin(ang) * 30 }, memberColor, "0s");
@@ -893,10 +950,10 @@ var pixelTimeout = null;
 var pixelMemberIndex = 0;
 
 function showPixelArt(memberName, memberColor) {
-  // Нормализуем цвет: убираем пробелы, приводим к нижнему регистру
   var normalizedColor = String(memberColor || "").trim().toLowerCase();
   if (normalizedColor.indexOf("#") !== 0) normalizedColor = "#" + normalizedColor;
-  var templateName = colorToShape[normalizedColor] || "unknown";
+  var nameKey = String(memberName || "").trim().toLowerCase().split(/\s+/)[0];
+  var templateName = nameToShape[nameKey] || colorToShape[normalizedColor] || "unknown";
   console.log("PixelArt:", memberName, memberColor, "→", templateName);
 
   document.querySelectorAll(".mini-bulb").forEach(function(b){
@@ -1149,8 +1206,9 @@ function draw(data) {
         highlightMember(m.name, card);
       }
     });
+    var photoSrc = normalizePhotoPath(m.photo);
     var avatarHtml = m.photo
-      ? '<img src="' + encodeURI(m.photo) + '" class="avatar" style="border-color:' + m.color + '" alt="' + m.name + '" loading="lazy">'
+      ? '<img src="' + encodeURI(photoSrc) + '" class="avatar" style="border-color:' + m.color + '" alt="' + m.name + '" loading="lazy">'
       : '<div class="avatar" style="border-color:' + m.color + ';color:' + m.color + '">' + m.name.charAt(0).toUpperCase() + '</div>';
     var wishHtml = m.wish ? '<div class="wish-box">«' + m.wish + '»</div>' : '';
     card.innerHTML =
